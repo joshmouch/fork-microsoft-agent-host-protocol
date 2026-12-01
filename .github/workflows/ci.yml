@@ -8,7 +8,7 @@ on:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -34,7 +34,7 @@ jobs:
         run: npm run verify:changelog
 
   rust:
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     defaults:
       run:
         working-directory: clients/rust
@@ -80,7 +80,7 @@ jobs:
       - run: cargo test --workspace
 
   swift:
-    runs-on: macos-latest
+    runs-on: ai-fleet-macos
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -110,7 +110,7 @@ jobs:
         run: swift test
 
   kotlin:
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -154,7 +154,7 @@ jobs:
         run: ./gradlew build --stacktrace
 
   typescript:
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -201,7 +201,7 @@ jobs:
         run: npm run build
 
   go:
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     defaults:
       run:
         working-directory: clients/go
@@ -256,7 +256,7 @@ jobs:
         run: go test ./...
 
   dotnet:
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     defaults:
       run:
         working-directory: clients/dotnet
