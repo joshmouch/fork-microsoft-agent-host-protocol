@@ -10,6 +10,8 @@ import type {
   ToolDefinition,
   SessionActiveClient,
   SessionInputRequest,
+  SessionCanvasDeclaration,
+  OpenCanvasRef,
   Customization,
   CustomizationEnablement,
   McpServerState,
@@ -277,6 +279,7 @@ export interface SessionActiveClientRemovedAction {
   clientId: string;
 }
 
+<<<<<<< HEAD
 // ─── Working Directory Actions ───────────────────────────────────────────────
 
 /**
@@ -351,6 +354,41 @@ export interface SessionWorkingDirectoryReplacedAction {
   directory: URI;
   /** URI to place in the replaced entry's position. */
   replacement: URI;
+=======
+// ─── Canvas Actions ──────────────────────────────────────────────────────────
+
+/**
+ * The aggregated canvas registry for this session changed.
+ *
+ * Full-replacement semantics: the `canvases` array replaces
+ * {@link SessionState.canvases} entirely, mirroring
+ * `session/serverToolsChanged`. The host republishes the union of every
+ * connected provider (server-side and client-declared) whenever it changes.
+ *
+ * @category Session Actions
+ * @version 1
+ */
+export interface SessionCanvasesChangedAction {
+  type: ActionType.SessionCanvasesChanged;
+  /** Updated canvas registry (full replacement). */
+  canvases: SessionCanvasDeclaration[];
+}
+
+/**
+ * The catalogue of open canvas instances for this session changed.
+ *
+ * Full-replacement semantics: the `openCanvases` array replaces
+ * {@link SessionState.openCanvases} entirely. The host republishes the
+ * catalogue as instances open and close.
+ *
+ * @category Session Actions
+ * @version 1
+ */
+export interface SessionOpenCanvasesChangedAction {
+  type: ActionType.SessionOpenCanvasesChanged;
+  /** Updated open-instance catalogue (full replacement). */
+  openCanvases: OpenCanvasRef[];
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 }
 
 // ─── Input Needed Actions ────────────────────────────────────────────────────

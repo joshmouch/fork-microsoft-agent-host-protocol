@@ -13,6 +13,10 @@ export { terminalReducer } from './channels-terminal/reducer.js';
 export { changesetReducer } from './channels-changeset/reducer.js';
 export { annotationsReducer } from './channels-annotations/reducer.js';
 export { resourceWatchReducer } from './channels-resource-watch/reducer.js';
+<<<<<<< HEAD
 export { automationReducer } from './channels-automation/reducer.js';
 export { automationRunReducer } from './channels-automation-run/reducer.js';
+=======
+export { canvasReducer } from './channels-canvas/reducer.js';
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 export { softAssertNever, isClientDispatchable } from './common/reducer-helpers.js';

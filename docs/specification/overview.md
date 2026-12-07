@@ -85,6 +85,7 @@ The specification is organised around the **channels** that AHP exposes — each
 - **[Automation Run Channel](/specification/automation-run-channel)** — `ahp-automation-run:/<id>` — task lifecycle and linked sessions.
 - **[Chat Channel](/specification/chat-channel)** — `ahp-chat:/<cid>` — per-chat conversation state: turns, streaming, tool calls, pending messages, input requests, and changesets.
 - **[Terminal Channel](/specification/terminal-channel)** — per-terminal pty state, data flow, claims, command detection.
+- **[Canvas Channel](/specification/canvas-channel)** — `ahp-canvas:/<id>` — per-instance state for rich, interactive UI surfaces the agent opens alongside a session.
 - **[Telemetry Channel](/specification/telemetry-channel)** — `ahp-otlp:` — OpenTelemetry logs, traces, and metrics emitted by the agent host.
 - **[Versioning](/specification/versioning)** — Protocol version negotiation and compatibility.
 - **[Common Types](/reference/common)** — Cross-cutting types, base command/notification shapes, and JSON-RPC wire types.
@@ -93,12 +94,16 @@ The specification is organised around the **channels** that AHP exposes — each
 - **[Chat Channel Reference](/reference/chat)** — `ChatState`, chat actions, and chat commands.
 - **[Terminal Channel Reference](/reference/terminal)** — `TerminalState`, terminal actions, and terminal commands.
 - **[Changeset Channel Reference](/reference/changeset)** — `ChangesetState`, changeset actions, and changeset commands.
+<<<<<<< HEAD
 - **[Annotations Channel Reference](/reference/annotations)** — `AnnotationsState` and annotations actions.
 - **[Automation Catalogue Channel Reference](/reference/automation)** — `AutomationState`, automation actions, and automation commands.
 - **[Automation Run Channel Reference](/reference/automation-run)** — `AutomationRunState` and automation-run actions.
 - **[Resource Watch Channel Reference](/reference/resource-watch)** — `ResourceWatchState`, resource-watch actions, and resource-watch commands.
 - **[Telemetry Channel Reference](/reference/otlp)** — OTLP capability types and notifications.
 - **[MCP Channel Reference](/reference/mcp)** — Upstream MCP wire surface and AHP capability links.
+=======
+- **[Canvas Channel Reference](/reference/canvas)** — `CanvasState`, canvas actions, and canvas commands.
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 - **[Messages](/reference/messages)** — Index of every JSON-RPC method with links to the channel page that documents it.
 - **[Error Codes](/reference/error-codes)** — Application-specific error codes.
 

@@ -16,10 +16,15 @@ import type {
   ClientChangesetAction,
   AnnotationsAction,
   ClientAnnotationsAction,
+<<<<<<< HEAD
   AutomationAction,
   ClientAutomationAction,
   AutomationRunAction,
   ClientAutomationRunAction,
+=======
+  CanvasAction,
+  ClientCanvasAction,
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 } from '../action-origin.generated.js';
 import { IS_CLIENT_DISPATCHABLE } from '../action-origin.generated.js';
 
@@ -44,6 +49,10 @@ export function softAssertNever(value: never, log?: (msg: string) => void): void
  * Servers SHOULD call this to validate incoming `dispatchAction` requests
  * and reject any action the client is not allowed to originate.
  */
+<<<<<<< HEAD
 export function isClientDispatchable(action: RootAction | SessionAction | TerminalAction | ChangesetAction | AnnotationsAction | AutomationAction | AutomationRunAction): action is ClientRootAction | ClientSessionAction | ClientTerminalAction | ClientChangesetAction | ClientAnnotationsAction | ClientAutomationAction | ClientAutomationRunAction {
+=======
+export function isClientDispatchable(action: RootAction | SessionAction | TerminalAction | ChangesetAction | AnnotationsAction | CanvasAction): action is ClientRootAction | ClientSessionAction | ClientTerminalAction | ClientChangesetAction | ClientAnnotationsAction | ClientCanvasAction {
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
   return IS_CLIENT_DISPATCHABLE[action.type];
 }

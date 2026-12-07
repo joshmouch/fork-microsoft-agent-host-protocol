@@ -5,6 +5,7 @@
  */
 
 import { ActionType } from '../common/actions.js';
+<<<<<<< HEAD
 import type { CanvasState } from './state.js';
 
 /**
@@ -21,4 +22,61 @@ export interface CanvasStateChangedAction {
   type: ActionType.CanvasStateChanged;
   /** New authoritative canvas state. */
   canvas: CanvasState;
+=======
+import type { URI } from '../common/state.js';
+import type { CanvasAvailability } from '../channels-session/state.js';
+
+// ─── Canvas Actions ──────────────────────────────────────────────────────────
+
+/**
+ * The canvas instance's presentation state changed.
+ *
+ * Emitted by the server for a server-side provider, or dispatched by the client
+ * that provides the instance to push its own presentation changes — mirroring
+ * how `terminal/titleChanged` lets a client-owned terminal rename itself. This
+ * is the only path a client-side provider has to update the structured
+ * {@link CanvasState} (and the {@link OpenCanvasRef} fields mirrored from it)
+ * that other subscribers render. The host stays the authoritative reducer: it
+ * SHOULD reject an update from a client that is not the instance's resolved
+ * provider, then applies the merge and re-broadcasts to subscribers.
+ *
+ * Sparse-merge semantics: each present field overwrites the corresponding
+ * {@link CanvasState} field, and an absent field preserves the current value.
+ * There is no clear-to-absent via this action — that three-state distinction
+ * cannot survive JSON transport uniformly across languages, so a provider that
+ * needs to reset a field re-publishes it, and a full reset arrives as a fresh
+ * {@link CanvasState} snapshot on (re)subscribe.
+ *
+ * @category Canvas Actions
+ * @version 1
+ * @clientDispatchable
+ */
+export interface CanvasUpdatedAction {
+  type: ActionType.CanvasUpdated;
+  /** New title. Absent preserves the current title. */
+  title?: string;
+  /** New activity description. Absent preserves the current activity. */
+  activity?: string;
+  /** New content address. Absent preserves the current contentUri. */
+  contentUri?: URI;
+  /** New availability. Absent preserves the current availability. */
+  availability?: CanvasAvailability;
+}
+
+/**
+ * The user asked to close this canvas (e.g. hit the ✕ on the surface).
+ *
+ * A pure client→host signal with a no-op reducer, mirroring how
+ * `terminal/input` is a side-effect-only client action. The host runs the
+ * close flow in response — resolving `canvasClose` against the provider and
+ * dropping the instance from {@link SessionState.openCanvases} — rather than
+ * the reducer mutating channel state.
+ *
+ * @category Canvas Actions
+ * @version 1
+ * @clientDispatchable
+ */
+export interface CanvasCloseRequestedAction {
+  type: ActionType.CanvasCloseRequested;
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 }

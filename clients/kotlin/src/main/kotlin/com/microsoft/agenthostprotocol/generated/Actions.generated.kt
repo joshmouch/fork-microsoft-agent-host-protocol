@@ -25,6 +25,7 @@ import kotlinx.serialization.json.contentOrNull
 /**
  * Discriminant values for all state actions.
  */
+<<<<<<< HEAD
 @Serializable(with = ActionTypeSerializer::class)
 @JvmInline
 value class ActionType(val rawValue: String) {
@@ -146,6 +147,176 @@ internal object ActionTypeSerializer : KSerializer<ActionType> {
     }
     override fun deserialize(decoder: Decoder): ActionType =
         ActionType(decoder.decodeString())
+=======
+@Serializable
+enum class ActionType {
+    @SerialName("root/agentsChanged")
+    ROOT_AGENTS_CHANGED,
+    @SerialName("root/activeSessionsChanged")
+    ROOT_ACTIVE_SESSIONS_CHANGED,
+    @SerialName("session/ready")
+    SESSION_READY,
+    @SerialName("session/creationFailed")
+    SESSION_CREATION_FAILED,
+    @SerialName("session/chatAdded")
+    SESSION_CHAT_ADDED,
+    @SerialName("session/chatRemoved")
+    SESSION_CHAT_REMOVED,
+    @SerialName("session/chatUpdated")
+    SESSION_CHAT_UPDATED,
+    @SerialName("session/defaultChatChanged")
+    SESSION_DEFAULT_CHAT_CHANGED,
+    @SerialName("chat/turnStarted")
+    CHAT_TURN_STARTED,
+    @SerialName("chat/delta")
+    CHAT_DELTA,
+    @SerialName("chat/responsePart")
+    CHAT_RESPONSE_PART,
+    @SerialName("chat/toolCallStart")
+    CHAT_TOOL_CALL_START,
+    @SerialName("chat/toolCallDelta")
+    CHAT_TOOL_CALL_DELTA,
+    @SerialName("chat/toolCallReady")
+    CHAT_TOOL_CALL_READY,
+    @SerialName("chat/toolCallConfirmed")
+    CHAT_TOOL_CALL_CONFIRMED,
+    @SerialName("chat/toolCallComplete")
+    CHAT_TOOL_CALL_COMPLETE,
+    @SerialName("chat/toolCallResultConfirmed")
+    CHAT_TOOL_CALL_RESULT_CONFIRMED,
+    @SerialName("chat/toolCallContentChanged")
+    CHAT_TOOL_CALL_CONTENT_CHANGED,
+    @SerialName("chat/turnComplete")
+    CHAT_TURN_COMPLETE,
+    @SerialName("chat/turnCancelled")
+    CHAT_TURN_CANCELLED,
+    @SerialName("chat/error")
+    CHAT_ERROR,
+    @SerialName("chat/activityChanged")
+    CHAT_ACTIVITY_CHANGED,
+    @SerialName("session/titleChanged")
+    SESSION_TITLE_CHANGED,
+    @SerialName("chat/usage")
+    CHAT_USAGE,
+    @SerialName("chat/reasoning")
+    CHAT_REASONING,
+    @SerialName("session/serverToolsChanged")
+    SESSION_SERVER_TOOLS_CHANGED,
+    @SerialName("session/activeClientSet")
+    SESSION_ACTIVE_CLIENT_SET,
+    @SerialName("session/activeClientRemoved")
+    SESSION_ACTIVE_CLIENT_REMOVED,
+    @SerialName("session/inputNeededSet")
+    SESSION_INPUT_NEEDED_SET,
+    @SerialName("session/inputNeededRemoved")
+    SESSION_INPUT_NEEDED_REMOVED,
+    @SerialName("chat/pendingMessageSet")
+    CHAT_PENDING_MESSAGE_SET,
+    @SerialName("chat/pendingMessageRemoved")
+    CHAT_PENDING_MESSAGE_REMOVED,
+    @SerialName("chat/queuedMessagesReordered")
+    CHAT_QUEUED_MESSAGES_REORDERED,
+    @SerialName("chat/draftChanged")
+    CHAT_DRAFT_CHANGED,
+    @SerialName("chat/inputRequested")
+    CHAT_INPUT_REQUESTED,
+    @SerialName("chat/inputAnswerChanged")
+    CHAT_INPUT_ANSWER_CHANGED,
+    @SerialName("chat/inputCompleted")
+    CHAT_INPUT_COMPLETED,
+    @SerialName("session/customizationsChanged")
+    SESSION_CUSTOMIZATIONS_CHANGED,
+    @SerialName("session/customizationToggled")
+    SESSION_CUSTOMIZATION_TOGGLED,
+    @SerialName("session/customizationUpdated")
+    SESSION_CUSTOMIZATION_UPDATED,
+    @SerialName("session/customizationRemoved")
+    SESSION_CUSTOMIZATION_REMOVED,
+    @SerialName("session/mcpServerStateChanged")
+    SESSION_MCP_SERVER_STATE_CHANGED,
+    @SerialName("session/mcpServerStartRequested")
+    SESSION_MCP_SERVER_START_REQUESTED,
+    @SerialName("session/mcpServerStopRequested")
+    SESSION_MCP_SERVER_STOP_REQUESTED,
+    @SerialName("chat/truncated")
+    CHAT_TRUNCATED,
+    @SerialName("chat/turnsLoaded")
+    CHAT_TURNS_LOADED,
+    @SerialName("session/isReadChanged")
+    SESSION_IS_READ_CHANGED,
+    @SerialName("session/isArchivedChanged")
+    SESSION_IS_ARCHIVED_CHANGED,
+    @SerialName("session/activityChanged")
+    SESSION_ACTIVITY_CHANGED,
+    @SerialName("session/changesetsChanged")
+    SESSION_CHANGESETS_CHANGED,
+    @SerialName("session/configChanged")
+    SESSION_CONFIG_CHANGED,
+    @SerialName("session/metaChanged")
+    SESSION_META_CHANGED,
+    @SerialName("changeset/statusChanged")
+    CHANGESET_STATUS_CHANGED,
+    @SerialName("changeset/fileSet")
+    CHANGESET_FILE_SET,
+    @SerialName("changeset/fileRemoved")
+    CHANGESET_FILE_REMOVED,
+    @SerialName("changeset/filesReviewChanged")
+    CHANGESET_FILES_REVIEW_CHANGED,
+    @SerialName("changeset/contentChanged")
+    CHANGESET_CONTENT_CHANGED,
+    @SerialName("changeset/operationsChanged")
+    CHANGESET_OPERATIONS_CHANGED,
+    @SerialName("changeset/operationStatusChanged")
+    CHANGESET_OPERATION_STATUS_CHANGED,
+    @SerialName("changeset/cleared")
+    CHANGESET_CLEARED,
+    @SerialName("annotations/set")
+    ANNOTATIONS_SET,
+    @SerialName("annotations/updated")
+    ANNOTATIONS_UPDATED,
+    @SerialName("annotations/removed")
+    ANNOTATIONS_REMOVED,
+    @SerialName("annotations/entrySet")
+    ANNOTATIONS_ENTRY_SET,
+    @SerialName("annotations/entryRemoved")
+    ANNOTATIONS_ENTRY_REMOVED,
+    @SerialName("root/terminalsChanged")
+    ROOT_TERMINALS_CHANGED,
+    @SerialName("root/configChanged")
+    ROOT_CONFIG_CHANGED,
+    @SerialName("terminal/data")
+    TERMINAL_DATA,
+    @SerialName("terminal/input")
+    TERMINAL_INPUT,
+    @SerialName("terminal/resized")
+    TERMINAL_RESIZED,
+    @SerialName("terminal/claimed")
+    TERMINAL_CLAIMED,
+    @SerialName("terminal/titleChanged")
+    TERMINAL_TITLE_CHANGED,
+    @SerialName("terminal/cwdChanged")
+    TERMINAL_CWD_CHANGED,
+    @SerialName("terminal/exited")
+    TERMINAL_EXITED,
+    @SerialName("terminal/cleared")
+    TERMINAL_CLEARED,
+    @SerialName("terminal/commandDetectionAvailable")
+    TERMINAL_COMMAND_DETECTION_AVAILABLE,
+    @SerialName("terminal/commandExecuted")
+    TERMINAL_COMMAND_EXECUTED,
+    @SerialName("terminal/commandFinished")
+    TERMINAL_COMMAND_FINISHED,
+    @SerialName("resourceWatch/changed")
+    RESOURCE_WATCH_CHANGED,
+    @SerialName("session/canvasesChanged")
+    SESSION_CANVASES_CHANGED,
+    @SerialName("session/openCanvasesChanged")
+    SESSION_OPEN_CANVASES_CHANGED,
+    @SerialName("canvas/updated")
+    CANVAS_UPDATED,
+    @SerialName("canvas/closeRequested")
+    CANVAS_CLOSE_REQUESTED
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 }
 
 // ─── Action Infrastructure ──────────────────────────────────────────────────
@@ -906,6 +1077,24 @@ data class SessionServerToolsChangedAction(
 )
 
 @Serializable
+data class SessionCanvasesChangedAction(
+    val type: ActionType,
+    /**
+     * Updated canvas registry (full replacement).
+     */
+    val canvases: List<SessionCanvasDeclaration>
+)
+
+@Serializable
+data class SessionOpenCanvasesChangedAction(
+    val type: ActionType,
+    /**
+     * Updated open-instance catalogue (full replacement).
+     */
+    val openCanvases: List<OpenCanvasRef>
+)
+
+@Serializable
 data class SessionActiveClientSetAction(
     val type: ActionType,
     /**
@@ -1538,6 +1727,7 @@ data class ResourceWatchChangedAction(
 )
 
 @Serializable
+<<<<<<< HEAD
 data class AutomationCreateRequestedAction(
     val type: ActionType,
     /**
@@ -1619,6 +1809,30 @@ data class AutomationRunPrimarySessionChangedAction(
 
 @Serializable
 data class AutomationRunCancelRequestedAction(
+=======
+data class CanvasUpdatedAction(
+    val type: ActionType,
+    /**
+     * New title. Absent preserves the current title.
+     */
+    val title: String? = null,
+    /**
+     * New activity description. Absent preserves the current activity.
+     */
+    val activity: String? = null,
+    /**
+     * New content address. Absent preserves the current contentUri.
+     */
+    val contentUri: String? = null,
+    /**
+     * New availability. Absent preserves the current availability.
+     */
+    val availability: CanvasAvailability? = null
+)
+
+@Serializable
+data class CanvasCloseRequestedAction(
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
     val type: ActionType
 )
 
@@ -1732,6 +1946,8 @@ sealed interface StateAction
 @JvmInline value class StateActionSessionActivityChanged(val value: SessionActivityChangedAction) : StateAction
 @JvmInline value class StateActionSessionChangesetsChanged(val value: SessionChangesetsChangedAction) : StateAction
 @JvmInline value class StateActionSessionServerToolsChanged(val value: SessionServerToolsChangedAction) : StateAction
+@JvmInline value class StateActionSessionCanvasesChanged(val value: SessionCanvasesChangedAction) : StateAction
+@JvmInline value class StateActionSessionOpenCanvasesChanged(val value: SessionOpenCanvasesChangedAction) : StateAction
 @JvmInline value class StateActionSessionActiveClientSet(val value: SessionActiveClientSetAction) : StateAction
 @JvmInline value class StateActionSessionActiveClientRemoved(val value: SessionActiveClientRemovedAction) : StateAction
 @JvmInline value class StateActionSessionWorkingDirectorySet(val value: SessionWorkingDirectorySetAction) : StateAction
@@ -1789,6 +2005,7 @@ sealed interface StateAction
 @JvmInline value class StateActionTerminalCommandExecuted(val value: TerminalCommandExecutedAction) : StateAction
 @JvmInline value class StateActionTerminalCommandFinished(val value: TerminalCommandFinishedAction) : StateAction
 @JvmInline value class StateActionResourceWatchChanged(val value: ResourceWatchChangedAction) : StateAction
+<<<<<<< HEAD
 @JvmInline value class StateActionAutomationCreateRequested(val value: AutomationCreateRequestedAction) : StateAction
 @JvmInline value class StateActionAutomationUpdateRequested(val value: AutomationUpdateRequestedAction) : StateAction
 @JvmInline value class StateActionAutomationSet(val value: AutomationSetAction) : StateAction
@@ -1798,6 +2015,10 @@ sealed interface StateAction
 @JvmInline value class StateActionAutomationRunSessionRemoved(val value: AutomationRunSessionRemovedAction) : StateAction
 @JvmInline value class StateActionAutomationRunPrimarySessionChanged(val value: AutomationRunPrimarySessionChangedAction) : StateAction
 @JvmInline value class StateActionAutomationRunCancelRequested(val value: AutomationRunCancelRequestedAction) : StateAction
+=======
+@JvmInline value class StateActionCanvasUpdated(val value: CanvasUpdatedAction) : StateAction
+@JvmInline value class StateActionCanvasCloseRequested(val value: CanvasCloseRequestedAction) : StateAction
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 @JvmInline value class StateActionUnknown(val raw: JsonObject) : StateAction
 
 internal object StateActionSerializer : KSerializer<StateAction> {
@@ -1853,6 +2074,8 @@ internal object StateActionSerializer : KSerializer<StateAction> {
             "session/activityChanged" -> StateActionSessionActivityChanged(input.json.decodeFromJsonElement(SessionActivityChangedAction.serializer(), element))
             "session/changesetsChanged" -> StateActionSessionChangesetsChanged(input.json.decodeFromJsonElement(SessionChangesetsChangedAction.serializer(), element))
             "session/serverToolsChanged" -> StateActionSessionServerToolsChanged(input.json.decodeFromJsonElement(SessionServerToolsChangedAction.serializer(), element))
+            "session/canvasesChanged" -> StateActionSessionCanvasesChanged(input.json.decodeFromJsonElement(SessionCanvasesChangedAction.serializer(), element))
+            "session/openCanvasesChanged" -> StateActionSessionOpenCanvasesChanged(input.json.decodeFromJsonElement(SessionOpenCanvasesChangedAction.serializer(), element))
             "session/activeClientSet" -> StateActionSessionActiveClientSet(input.json.decodeFromJsonElement(SessionActiveClientSetAction.serializer(), element))
             "session/activeClientRemoved" -> StateActionSessionActiveClientRemoved(input.json.decodeFromJsonElement(SessionActiveClientRemovedAction.serializer(), element))
             "session/workingDirectorySet" -> StateActionSessionWorkingDirectorySet(input.json.decodeFromJsonElement(SessionWorkingDirectorySetAction.serializer(), element))
@@ -1910,6 +2133,7 @@ internal object StateActionSerializer : KSerializer<StateAction> {
             "terminal/commandExecuted" -> StateActionTerminalCommandExecuted(input.json.decodeFromJsonElement(TerminalCommandExecutedAction.serializer(), element))
             "terminal/commandFinished" -> StateActionTerminalCommandFinished(input.json.decodeFromJsonElement(TerminalCommandFinishedAction.serializer(), element))
             "resourceWatch/changed" -> StateActionResourceWatchChanged(input.json.decodeFromJsonElement(ResourceWatchChangedAction.serializer(), element))
+<<<<<<< HEAD
             "automation/createRequested" -> StateActionAutomationCreateRequested(input.json.decodeFromJsonElement(AutomationCreateRequestedAction.serializer(), element))
             "automation/updateRequested" -> StateActionAutomationUpdateRequested(input.json.decodeFromJsonElement(AutomationUpdateRequestedAction.serializer(), element))
             "automation/set" -> StateActionAutomationSet(input.json.decodeFromJsonElement(AutomationSetAction.serializer(), element))
@@ -1919,6 +2143,10 @@ internal object StateActionSerializer : KSerializer<StateAction> {
             "automationRun/sessionRemoved" -> StateActionAutomationRunSessionRemoved(input.json.decodeFromJsonElement(AutomationRunSessionRemovedAction.serializer(), element))
             "automationRun/primarySessionChanged" -> StateActionAutomationRunPrimarySessionChanged(input.json.decodeFromJsonElement(AutomationRunPrimarySessionChangedAction.serializer(), element))
             "automationRun/cancelRequested" -> StateActionAutomationRunCancelRequested(input.json.decodeFromJsonElement(AutomationRunCancelRequestedAction.serializer(), element))
+=======
+            "canvas/updated" -> StateActionCanvasUpdated(input.json.decodeFromJsonElement(CanvasUpdatedAction.serializer(), element))
+            "canvas/closeRequested" -> StateActionCanvasCloseRequested(input.json.decodeFromJsonElement(CanvasCloseRequestedAction.serializer(), element))
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
             else -> StateActionUnknown(obj)
         }
     }
@@ -1967,6 +2195,8 @@ internal object StateActionSerializer : KSerializer<StateAction> {
             is StateActionSessionActivityChanged -> output.json.encodeToJsonElement(SessionActivityChangedAction.serializer(), value.value)
             is StateActionSessionChangesetsChanged -> output.json.encodeToJsonElement(SessionChangesetsChangedAction.serializer(), value.value)
             is StateActionSessionServerToolsChanged -> output.json.encodeToJsonElement(SessionServerToolsChangedAction.serializer(), value.value)
+            is StateActionSessionCanvasesChanged -> output.json.encodeToJsonElement(SessionCanvasesChangedAction.serializer(), value.value)
+            is StateActionSessionOpenCanvasesChanged -> output.json.encodeToJsonElement(SessionOpenCanvasesChangedAction.serializer(), value.value)
             is StateActionSessionActiveClientSet -> output.json.encodeToJsonElement(SessionActiveClientSetAction.serializer(), value.value)
             is StateActionSessionActiveClientRemoved -> output.json.encodeToJsonElement(SessionActiveClientRemovedAction.serializer(), value.value)
             is StateActionSessionWorkingDirectorySet -> output.json.encodeToJsonElement(SessionWorkingDirectorySetAction.serializer(), value.value)
@@ -2024,6 +2254,7 @@ internal object StateActionSerializer : KSerializer<StateAction> {
             is StateActionTerminalCommandExecuted -> output.json.encodeToJsonElement(TerminalCommandExecutedAction.serializer(), value.value)
             is StateActionTerminalCommandFinished -> output.json.encodeToJsonElement(TerminalCommandFinishedAction.serializer(), value.value)
             is StateActionResourceWatchChanged -> output.json.encodeToJsonElement(ResourceWatchChangedAction.serializer(), value.value)
+<<<<<<< HEAD
             is StateActionAutomationCreateRequested -> output.json.encodeToJsonElement(AutomationCreateRequestedAction.serializer(), value.value)
             is StateActionAutomationUpdateRequested -> output.json.encodeToJsonElement(AutomationUpdateRequestedAction.serializer(), value.value)
             is StateActionAutomationSet -> output.json.encodeToJsonElement(AutomationSetAction.serializer(), value.value)
@@ -2033,6 +2264,10 @@ internal object StateActionSerializer : KSerializer<StateAction> {
             is StateActionAutomationRunSessionRemoved -> output.json.encodeToJsonElement(AutomationRunSessionRemovedAction.serializer(), value.value)
             is StateActionAutomationRunPrimarySessionChanged -> output.json.encodeToJsonElement(AutomationRunPrimarySessionChangedAction.serializer(), value.value)
             is StateActionAutomationRunCancelRequested -> output.json.encodeToJsonElement(AutomationRunCancelRequestedAction.serializer(), value.value)
+=======
+            is StateActionCanvasUpdated -> output.json.encodeToJsonElement(CanvasUpdatedAction.serializer(), value.value)
+            is StateActionCanvasCloseRequested -> output.json.encodeToJsonElement(CanvasCloseRequestedAction.serializer(), value.value)
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
             is StateActionUnknown -> value.raw
         }
         output.encodeJsonElement(element)

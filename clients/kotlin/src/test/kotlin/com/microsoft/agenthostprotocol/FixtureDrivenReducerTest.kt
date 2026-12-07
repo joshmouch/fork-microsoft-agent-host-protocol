@@ -4,8 +4,12 @@ import com.microsoft.agenthostprotocol.generated.ChatState
 import com.microsoft.agenthostprotocol.generated.CanvasState
 import com.microsoft.agenthostprotocol.generated.ChangesetState
 import com.microsoft.agenthostprotocol.generated.AnnotationsState
+<<<<<<< HEAD
 import com.microsoft.agenthostprotocol.generated.AutomationState
 import com.microsoft.agenthostprotocol.generated.AutomationRunState
+=======
+import com.microsoft.agenthostprotocol.generated.CanvasState
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 import com.microsoft.agenthostprotocol.generated.ResourceWatchState
 import com.microsoft.agenthostprotocol.generated.RootState
 import com.microsoft.agenthostprotocol.generated.SessionState
@@ -213,6 +217,7 @@ class FixtureDrivenReducerTest {
                 },
             )
 
+<<<<<<< HEAD
             "automation" -> compareFixture(
                 file = file,
                 initial = initial,
@@ -233,6 +238,16 @@ class FixtureDrivenReducerTest {
                 run = { state ->
                     var s = state
                     for (action in actions) s = automationRunReducer(s, action)
+=======
+            "canvas" -> compareFixture(
+                file = file,
+                initial = initial,
+                expected = expected,
+                serializer = CanvasState.serializer(),
+                run = { state ->
+                    var s = state
+                    for (action in actions) s = canvasReducer(s, action)
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
                     s
                 },
             )

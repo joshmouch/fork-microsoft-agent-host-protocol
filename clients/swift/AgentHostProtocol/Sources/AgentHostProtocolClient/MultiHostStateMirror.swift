@@ -50,9 +50,13 @@ public actor MultiHostStateMirror {
     public private(set) var changesets: [HostedResourceKey: ChangesetState] = [:]
     public private(set) var annotations: [HostedResourceKey: AnnotationsState] = [:]
     public private(set) var resourceWatches: [HostedResourceKey: ResourceWatchState] = [:]
+<<<<<<< HEAD
     public private(set) var automationCatalogs: [HostId: AutomationState] = [:]
     public private(set) var automations: [HostedResourceKey: AutomationEntry] = [:]
     public private(set) var automationRuns: [HostedResourceKey: AutomationRunState] = [:]
+=======
+    public private(set) var canvases: [HostedResourceKey: CanvasState] = [:]
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 
     public init() {}
 
@@ -95,6 +99,11 @@ public actor MultiHostStateMirror {
         if channel.hasPrefix("ahp-terminal:"), var terminal = terminals[key] {
             terminal = terminalReducer(state: terminal, action: action)
             terminals[key] = terminal
+            return
+        }
+        if channel.hasPrefix("ahp-canvas:"), var canvas = canvases[key] {
+            canvas = canvasReducer(state: canvas, action: action)
+            canvases[key] = canvas
             return
         }
         if changesets[key] != nil {
@@ -146,6 +155,8 @@ public actor MultiHostStateMirror {
             changesets[key] = state
         case .resourceWatch(let state):
             resourceWatches[key] = state
+        case .canvas(let state):
+            canvases[key] = state
         case .annotations(let state):
             annotations[key] = state
         case .automations(let state):
@@ -165,9 +176,13 @@ public actor MultiHostStateMirror {
         changesets = changesets.filter { $0.key.hostId != host }
         annotations = annotations.filter { $0.key.hostId != host }
         resourceWatches = resourceWatches.filter { $0.key.hostId != host }
+<<<<<<< HEAD
         automationCatalogs.removeValue(forKey: host)
         automations = automations.filter { $0.key.hostId != host }
         automationRuns = automationRuns.filter { $0.key.hostId != host }
+=======
+        canvases = canvases.filter { $0.key.hostId != host }
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
     }
 
     /// Reset every host's state.
@@ -180,6 +195,7 @@ public actor MultiHostStateMirror {
         changesets.removeAll()
         annotations.removeAll()
         resourceWatches.removeAll()
+<<<<<<< HEAD
         automationCatalogs.removeAll()
         automations.removeAll()
         automationRuns.removeAll()
@@ -191,5 +207,8 @@ public actor MultiHostStateMirror {
         for automation in catalog.entries {
             automations[HostedResourceKey(hostId: host, uri: automation.resource)] = automation
         }
+=======
+        canvases.removeAll()
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
     }
 }

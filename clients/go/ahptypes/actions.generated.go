@@ -19,6 +19,7 @@ var _ = json.RawMessage(nil)
 type ActionType string
 
 const (
+<<<<<<< HEAD
 	ActionTypeRootAgentsChanged                   ActionType = "root/agentsChanged"
 	ActionTypeRootActiveSessionsChanged           ActionType = "root/activeSessionsChanged"
 	ActionTypeSessionReady                        ActionType = "session/ready"
@@ -125,6 +126,91 @@ const (
 	ActionTypeAutomationRunSessionRemoved         ActionType = "automationRun/sessionRemoved"
 	ActionTypeAutomationRunPrimarySessionChanged  ActionType = "automationRun/primarySessionChanged"
 	ActionTypeAutomationRunCancelRequested        ActionType = "automationRun/cancelRequested"
+=======
+	ActionTypeRootAgentsChanged                 ActionType = "root/agentsChanged"
+	ActionTypeRootActiveSessionsChanged         ActionType = "root/activeSessionsChanged"
+	ActionTypeSessionReady                      ActionType = "session/ready"
+	ActionTypeSessionCreationFailed             ActionType = "session/creationFailed"
+	ActionTypeSessionChatAdded                  ActionType = "session/chatAdded"
+	ActionTypeSessionChatRemoved                ActionType = "session/chatRemoved"
+	ActionTypeSessionChatUpdated                ActionType = "session/chatUpdated"
+	ActionTypeSessionDefaultChatChanged         ActionType = "session/defaultChatChanged"
+	ActionTypeChatTurnStarted                   ActionType = "chat/turnStarted"
+	ActionTypeChatDelta                         ActionType = "chat/delta"
+	ActionTypeChatResponsePart                  ActionType = "chat/responsePart"
+	ActionTypeChatToolCallStart                 ActionType = "chat/toolCallStart"
+	ActionTypeChatToolCallDelta                 ActionType = "chat/toolCallDelta"
+	ActionTypeChatToolCallReady                 ActionType = "chat/toolCallReady"
+	ActionTypeChatToolCallConfirmed             ActionType = "chat/toolCallConfirmed"
+	ActionTypeChatToolCallComplete              ActionType = "chat/toolCallComplete"
+	ActionTypeChatToolCallResultConfirmed       ActionType = "chat/toolCallResultConfirmed"
+	ActionTypeChatToolCallContentChanged        ActionType = "chat/toolCallContentChanged"
+	ActionTypeChatTurnComplete                  ActionType = "chat/turnComplete"
+	ActionTypeChatTurnCancelled                 ActionType = "chat/turnCancelled"
+	ActionTypeChatError                         ActionType = "chat/error"
+	ActionTypeChatActivityChanged               ActionType = "chat/activityChanged"
+	ActionTypeSessionTitleChanged               ActionType = "session/titleChanged"
+	ActionTypeChatUsage                         ActionType = "chat/usage"
+	ActionTypeChatReasoning                     ActionType = "chat/reasoning"
+	ActionTypeSessionServerToolsChanged         ActionType = "session/serverToolsChanged"
+	ActionTypeSessionActiveClientSet            ActionType = "session/activeClientSet"
+	ActionTypeSessionActiveClientRemoved        ActionType = "session/activeClientRemoved"
+	ActionTypeSessionInputNeededSet             ActionType = "session/inputNeededSet"
+	ActionTypeSessionInputNeededRemoved         ActionType = "session/inputNeededRemoved"
+	ActionTypeChatPendingMessageSet             ActionType = "chat/pendingMessageSet"
+	ActionTypeChatPendingMessageRemoved         ActionType = "chat/pendingMessageRemoved"
+	ActionTypeChatQueuedMessagesReordered       ActionType = "chat/queuedMessagesReordered"
+	ActionTypeChatDraftChanged                  ActionType = "chat/draftChanged"
+	ActionTypeChatInputRequested                ActionType = "chat/inputRequested"
+	ActionTypeChatInputAnswerChanged            ActionType = "chat/inputAnswerChanged"
+	ActionTypeChatInputCompleted                ActionType = "chat/inputCompleted"
+	ActionTypeSessionCustomizationsChanged      ActionType = "session/customizationsChanged"
+	ActionTypeSessionCustomizationToggled       ActionType = "session/customizationToggled"
+	ActionTypeSessionCustomizationUpdated       ActionType = "session/customizationUpdated"
+	ActionTypeSessionCustomizationRemoved       ActionType = "session/customizationRemoved"
+	ActionTypeSessionMcpServerStateChanged      ActionType = "session/mcpServerStateChanged"
+	ActionTypeSessionMcpServerStartRequested    ActionType = "session/mcpServerStartRequested"
+	ActionTypeSessionMcpServerStopRequested     ActionType = "session/mcpServerStopRequested"
+	ActionTypeChatTruncated                     ActionType = "chat/truncated"
+	ActionTypeChatTurnsLoaded                   ActionType = "chat/turnsLoaded"
+	ActionTypeSessionIsReadChanged              ActionType = "session/isReadChanged"
+	ActionTypeSessionIsArchivedChanged          ActionType = "session/isArchivedChanged"
+	ActionTypeSessionActivityChanged            ActionType = "session/activityChanged"
+	ActionTypeSessionChangesetsChanged          ActionType = "session/changesetsChanged"
+	ActionTypeSessionConfigChanged              ActionType = "session/configChanged"
+	ActionTypeSessionMetaChanged                ActionType = "session/metaChanged"
+	ActionTypeChangesetStatusChanged            ActionType = "changeset/statusChanged"
+	ActionTypeChangesetFileSet                  ActionType = "changeset/fileSet"
+	ActionTypeChangesetFileRemoved              ActionType = "changeset/fileRemoved"
+	ActionTypeChangesetFilesReviewChanged       ActionType = "changeset/filesReviewChanged"
+	ActionTypeChangesetContentChanged           ActionType = "changeset/contentChanged"
+	ActionTypeChangesetOperationsChanged        ActionType = "changeset/operationsChanged"
+	ActionTypeChangesetOperationStatusChanged   ActionType = "changeset/operationStatusChanged"
+	ActionTypeChangesetCleared                  ActionType = "changeset/cleared"
+	ActionTypeAnnotationsSet                    ActionType = "annotations/set"
+	ActionTypeAnnotationsUpdated                ActionType = "annotations/updated"
+	ActionTypeAnnotationsRemoved                ActionType = "annotations/removed"
+	ActionTypeAnnotationsEntrySet               ActionType = "annotations/entrySet"
+	ActionTypeAnnotationsEntryRemoved           ActionType = "annotations/entryRemoved"
+	ActionTypeRootTerminalsChanged              ActionType = "root/terminalsChanged"
+	ActionTypeRootConfigChanged                 ActionType = "root/configChanged"
+	ActionTypeTerminalData                      ActionType = "terminal/data"
+	ActionTypeTerminalInput                     ActionType = "terminal/input"
+	ActionTypeTerminalResized                   ActionType = "terminal/resized"
+	ActionTypeTerminalClaimed                   ActionType = "terminal/claimed"
+	ActionTypeTerminalTitleChanged              ActionType = "terminal/titleChanged"
+	ActionTypeTerminalCwdChanged                ActionType = "terminal/cwdChanged"
+	ActionTypeTerminalExited                    ActionType = "terminal/exited"
+	ActionTypeTerminalCleared                   ActionType = "terminal/cleared"
+	ActionTypeTerminalCommandDetectionAvailable ActionType = "terminal/commandDetectionAvailable"
+	ActionTypeTerminalCommandExecuted           ActionType = "terminal/commandExecuted"
+	ActionTypeTerminalCommandFinished           ActionType = "terminal/commandFinished"
+	ActionTypeResourceWatchChanged              ActionType = "resourceWatch/changed"
+	ActionTypeSessionCanvasesChanged            ActionType = "session/canvasesChanged"
+	ActionTypeSessionOpenCanvasesChanged        ActionType = "session/openCanvasesChanged"
+	ActionTypeCanvasUpdated                     ActionType = "canvas/updated"
+	ActionTypeCanvasCloseRequested              ActionType = "canvas/closeRequested"
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 )
 
 // ─── Action Envelope ─────────────────────────────────────────────────
@@ -990,6 +1076,29 @@ type SessionServerToolsChangedAction struct {
 	Tools []ToolDefinition `json:"tools"`
 }
 
+// The aggregated canvas registry for this session changed.
+//
+// Full-replacement semantics: the `canvases` array replaces
+// {@link SessionState.canvases} entirely, mirroring
+// `session/serverToolsChanged`. The host republishes the union of every
+// connected provider (server-side and client-declared) whenever it changes.
+type SessionCanvasesChangedAction struct {
+	Type ActionType `json:"type"`
+	// Updated canvas registry (full replacement).
+	Canvases []SessionCanvasDeclaration `json:"canvases"`
+}
+
+// The catalogue of open canvas instances for this session changed.
+//
+// Full-replacement semantics: the `openCanvases` array replaces
+// {@link SessionState.openCanvases} entirely. The host republishes the
+// catalogue as instances open and close.
+type SessionOpenCanvasesChangedAction struct {
+	Type ActionType `json:"type"`
+	// Updated open-instance catalogue (full replacement).
+	OpenCanvases []OpenCanvasRef `json:"openCanvases"`
+}
+
 // An active client for this session was added or updated.
 //
 // Upsert semantics keyed by {@link SessionActiveClient.clientId | `clientId`}:
@@ -1676,6 +1785,7 @@ type ResourceWatchChangedAction struct {
 	Changes json.RawMessage `json:"changes"`
 }
 
+<<<<<<< HEAD
 // Ask the host to create a durable automation at a client-chosen resource.
 //
 // Clients may dispatch this action only when the host advertises its `create`
@@ -1791,6 +1901,45 @@ type AutomationRunPrimarySessionChangedAction struct {
 // `cancelled`, or the run may complete or fail before cancellation takes
 // effect.
 type AutomationRunCancelRequestedAction struct {
+=======
+// The canvas instance's presentation state changed.
+//
+// Emitted by the server for a server-side provider, or dispatched by the client
+// that provides the instance to push its own presentation changes — mirroring
+// how `terminal/titleChanged` lets a client-owned terminal rename itself. This
+// is the only path a client-side provider has to update the structured
+// {@link CanvasState} (and the {@link OpenCanvasRef} fields mirrored from it)
+// that other subscribers render. The host stays the authoritative reducer: it
+// SHOULD reject an update from a client that is not the instance's resolved
+// provider, then applies the merge and re-broadcasts to subscribers.
+//
+// Sparse-merge semantics: each present field overwrites the corresponding
+// {@link CanvasState} field, and an absent field preserves the current value.
+// There is no clear-to-absent via this action — that three-state distinction
+// cannot survive JSON transport uniformly across languages, so a provider that
+// needs to reset a field re-publishes it, and a full reset arrives as a fresh
+// {@link CanvasState} snapshot on (re)subscribe.
+type CanvasUpdatedAction struct {
+	Type ActionType `json:"type"`
+	// New title. Absent preserves the current title.
+	Title *string `json:"title,omitempty"`
+	// New activity description. Absent preserves the current activity.
+	Activity *string `json:"activity,omitempty"`
+	// New content address. Absent preserves the current contentUri.
+	ContentUri *URI `json:"contentUri,omitempty"`
+	// New availability. Absent preserves the current availability.
+	Availability *CanvasAvailability `json:"availability,omitempty"`
+}
+
+// The user asked to close this canvas (e.g. hit the ✕ on the surface).
+//
+// A pure client→host signal with a no-op reducer, mirroring how
+// `terminal/input` is a side-effect-only client action. The host runs the
+// close flow in response — resolving `canvasClose` against the provider and
+// dropping the instance from {@link SessionState.openCanvases} — rather than
+// the reducer mutating channel state.
+type CanvasCloseRequestedAction struct {
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 	Type ActionType `json:"type"`
 }
 
@@ -1805,6 +1954,7 @@ type StateAction struct {
 // concrete variant of StateAction.
 type isStateAction interface{ isStateAction() }
 
+<<<<<<< HEAD
 func (*RootAgentsChangedAction) isStateAction()                   {}
 func (*RootActiveSessionsChangedAction) isStateAction()           {}
 func (*RootConfigChangedAction) isStateAction()                   {}
@@ -1911,6 +2061,91 @@ func (*AutomationRunSessionSetAction) isStateAction()             {}
 func (*AutomationRunSessionRemovedAction) isStateAction()         {}
 func (*AutomationRunPrimarySessionChangedAction) isStateAction()  {}
 func (*AutomationRunCancelRequestedAction) isStateAction()        {}
+=======
+func (*RootAgentsChangedAction) isStateAction()                 {}
+func (*RootActiveSessionsChangedAction) isStateAction()         {}
+func (*RootConfigChangedAction) isStateAction()                 {}
+func (*SessionReadyAction) isStateAction()                      {}
+func (*SessionCreationFailedAction) isStateAction()             {}
+func (*SessionChatAddedAction) isStateAction()                  {}
+func (*SessionChatRemovedAction) isStateAction()                {}
+func (*SessionChatUpdatedAction) isStateAction()                {}
+func (*SessionDefaultChatChangedAction) isStateAction()         {}
+func (*ChatTurnStartedAction) isStateAction()                   {}
+func (*ChatDeltaAction) isStateAction()                         {}
+func (*ChatResponsePartAction) isStateAction()                  {}
+func (*ChatToolCallStartAction) isStateAction()                 {}
+func (*ChatToolCallDeltaAction) isStateAction()                 {}
+func (*ChatToolCallReadyAction) isStateAction()                 {}
+func (*ChatToolCallConfirmedAction) isStateAction()             {}
+func (*ChatToolCallCompleteAction) isStateAction()              {}
+func (*ChatToolCallResultConfirmedAction) isStateAction()       {}
+func (*ChatToolCallContentChangedAction) isStateAction()        {}
+func (*ChatTurnCompleteAction) isStateAction()                  {}
+func (*ChatTurnCancelledAction) isStateAction()                 {}
+func (*ChatErrorAction) isStateAction()                         {}
+func (*ChatActivityChangedAction) isStateAction()               {}
+func (*SessionTitleChangedAction) isStateAction()               {}
+func (*ChatUsageAction) isStateAction()                         {}
+func (*ChatReasoningAction) isStateAction()                     {}
+func (*ChatPendingMessageSetAction) isStateAction()             {}
+func (*ChatPendingMessageRemovedAction) isStateAction()         {}
+func (*ChatQueuedMessagesReorderedAction) isStateAction()       {}
+func (*ChatDraftChangedAction) isStateAction()                  {}
+func (*ChatInputRequestedAction) isStateAction()                {}
+func (*ChatInputAnswerChangedAction) isStateAction()            {}
+func (*ChatInputCompletedAction) isStateAction()                {}
+func (*ChatTruncatedAction) isStateAction()                     {}
+func (*ChatTurnsLoadedAction) isStateAction()                   {}
+func (*SessionIsReadChangedAction) isStateAction()              {}
+func (*SessionIsArchivedChangedAction) isStateAction()          {}
+func (*SessionActivityChangedAction) isStateAction()            {}
+func (*SessionChangesetsChangedAction) isStateAction()          {}
+func (*SessionServerToolsChangedAction) isStateAction()         {}
+func (*SessionCanvasesChangedAction) isStateAction()            {}
+func (*SessionOpenCanvasesChangedAction) isStateAction()        {}
+func (*SessionActiveClientSetAction) isStateAction()            {}
+func (*SessionActiveClientRemovedAction) isStateAction()        {}
+func (*SessionInputNeededSetAction) isStateAction()             {}
+func (*SessionInputNeededRemovedAction) isStateAction()         {}
+func (*SessionCustomizationsChangedAction) isStateAction()      {}
+func (*SessionCustomizationToggledAction) isStateAction()       {}
+func (*SessionCustomizationUpdatedAction) isStateAction()       {}
+func (*SessionCustomizationRemovedAction) isStateAction()       {}
+func (*SessionMcpServerStateChangedAction) isStateAction()      {}
+func (*SessionMcpServerStartRequestedAction) isStateAction()    {}
+func (*SessionMcpServerStopRequestedAction) isStateAction()     {}
+func (*SessionConfigChangedAction) isStateAction()              {}
+func (*SessionMetaChangedAction) isStateAction()                {}
+func (*ChangesetStatusChangedAction) isStateAction()            {}
+func (*ChangesetFileSetAction) isStateAction()                  {}
+func (*ChangesetFileRemovedAction) isStateAction()              {}
+func (*ChangesetFilesReviewChangedAction) isStateAction()       {}
+func (*ChangesetContentChangedAction) isStateAction()           {}
+func (*ChangesetOperationsChangedAction) isStateAction()        {}
+func (*ChangesetOperationStatusChangedAction) isStateAction()   {}
+func (*ChangesetClearedAction) isStateAction()                  {}
+func (*AnnotationsSetAction) isStateAction()                    {}
+func (*AnnotationsUpdatedAction) isStateAction()                {}
+func (*AnnotationsRemovedAction) isStateAction()                {}
+func (*AnnotationsEntrySetAction) isStateAction()               {}
+func (*AnnotationsEntryRemovedAction) isStateAction()           {}
+func (*RootTerminalsChangedAction) isStateAction()              {}
+func (*TerminalDataAction) isStateAction()                      {}
+func (*TerminalInputAction) isStateAction()                     {}
+func (*TerminalResizedAction) isStateAction()                   {}
+func (*TerminalClaimedAction) isStateAction()                   {}
+func (*TerminalTitleChangedAction) isStateAction()              {}
+func (*TerminalCwdChangedAction) isStateAction()                {}
+func (*TerminalExitedAction) isStateAction()                    {}
+func (*TerminalClearedAction) isStateAction()                   {}
+func (*TerminalCommandDetectionAvailableAction) isStateAction() {}
+func (*TerminalCommandExecutedAction) isStateAction()           {}
+func (*TerminalCommandFinishedAction) isStateAction()           {}
+func (*ResourceWatchChangedAction) isStateAction()              {}
+func (*CanvasUpdatedAction) isStateAction()                     {}
+func (*CanvasCloseRequestedAction) isStateAction()              {}
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 
 // StateActionUnknown carries an unrecognized StateAction variant — typically a discriminator value introduced by a newer protocol version. The original JSON object is preserved verbatim so that re-encoding round-trips faithfully.
 type StateActionUnknown struct {
@@ -2238,6 +2473,18 @@ func (u *StateAction) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		u.Value = &value
+	case "session/canvasesChanged":
+		var value SessionCanvasesChangedAction
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.Value = &value
+	case "session/openCanvasesChanged":
+		var value SessionOpenCanvasesChangedAction
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		u.Value = &value
 	case "session/activeClientSet":
 		var value SessionActiveClientSetAction
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -2508,12 +2755,18 @@ func (u *StateAction) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		u.Value = &value
+<<<<<<< HEAD
 	case "automation/createRequested":
 		var value AutomationCreateRequestedAction
+=======
+	case "canvas/updated":
+		var value CanvasUpdatedAction
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 		if err := json.Unmarshal(data, &value); err != nil {
 			return err
 		}
 		u.Value = &value
+<<<<<<< HEAD
 	case "automation/updateRequested":
 		var value AutomationUpdateRequestedAction
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -2558,6 +2811,10 @@ func (u *StateAction) UnmarshalJSON(data []byte) error {
 		u.Value = &value
 	case "automationRun/cancelRequested":
 		var value AutomationRunCancelRequestedAction
+=======
+	case "canvas/closeRequested":
+		var value CanvasCloseRequestedAction
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 		if err := json.Unmarshal(data, &value); err != nil {
 			return err
 		}

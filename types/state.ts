@@ -17,5 +17,9 @@ export * from './channels-changeset/state.js';
 export * from './channels-annotations/state.js';
 export * from './channels-otlp/state.js';
 export * from './channels-resource-watch/state.js';
+<<<<<<< HEAD
 export * from './channels-automation/state.js';
 export * from './channels-automation-run/state.js';
+=======
+export * from './channels-canvas/state.js';
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d

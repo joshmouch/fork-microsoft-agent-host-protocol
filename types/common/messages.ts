@@ -73,6 +73,7 @@ import type {
   InvokeChangesetOperationResult,
 } from '../channels-changeset/commands.js';
 import type {
+<<<<<<< HEAD
   ListAutomationTriggerDefinitionsParams,
   ListAutomationTriggerDefinitionsResult,
   RunAutomationParams,
@@ -80,6 +81,14 @@ import type {
   FetchAutomationRunsParams,
   FetchAutomationRunsResult,
 } from '../channels-automation/commands.js';
+=======
+  CanvasOpenParams,
+  CanvasOpenResult,
+  CanvasInvokeOperationParams,
+  CanvasInvokeOperationResult,
+  CanvasCloseParams,
+} from '../channels-canvas/commands.js';
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 
 import type { ActionEnvelope } from './actions.js';
 import type {
@@ -185,9 +194,15 @@ export interface CommandMap {
   'sessionConfigCompletions': { params: SessionConfigCompletionsParams; result: SessionConfigCompletionsResult };
   'completions': { params: CompletionsParams; result: CompletionsResult };
   'invokeChangesetOperation': { params: InvokeChangesetOperationParams; result: InvokeChangesetOperationResult };
+<<<<<<< HEAD
   'listAutomationTriggerDefinitions': { params: ListAutomationTriggerDefinitionsParams; result: ListAutomationTriggerDefinitionsResult };
   'runAutomation': { params: RunAutomationParams; result: RunAutomationResult };
   'fetchAutomationRuns': { params: FetchAutomationRunsParams; result: FetchAutomationRunsResult };
+=======
+  'canvasOpen': { params: CanvasOpenParams; result: CanvasOpenResult };
+  'canvasInvokeOperation': { params: CanvasInvokeOperationParams; result: CanvasInvokeOperationResult };
+  'canvasClose': { params: CanvasCloseParams; result: null };
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 }
 
 /**
@@ -202,6 +217,13 @@ export interface CommandMap {
  * `virtual://my-client/...` plugins) and to drive per-session filesystem
  * providers without the client having to re-implement the wire schema.
  *
+ * The `canvas*` provider family (`canvasOpen` / `canvasInvokeOperation` /
+ * `canvasClose`) is server → client: the host drives a client-declared
+ * canvas provider. It is mirrored in {@link CommandMap} for symmetry with
+ * the `resource*` precedent; a client normally never initiates it, and a
+ * receiver SHOULD reject a request whose target is not one of its declared
+ * providers.
+ *
  * @category Commands
  */
 export interface ServerCommandMap {
@@ -215,6 +237,9 @@ export interface ServerCommandMap {
   'resourceMkdir': { params: ResourceMkdirParams; result: ResourceMkdirResult };
   'resourceRequest': { params: ResourceRequestParams; result: ResourceRequestResult };
   'createResourceWatch': { params: CreateResourceWatchParams; result: CreateResourceWatchResult };
+  'canvasOpen': { params: CanvasOpenParams; result: CanvasOpenResult };
+  'canvasInvokeOperation': { params: CanvasInvokeOperationParams; result: CanvasInvokeOperationResult };
+  'canvasClose': { params: CanvasCloseParams; result: null };
 }
 
 // ─── Notification Maps ───────────────────────────────────────────────────────

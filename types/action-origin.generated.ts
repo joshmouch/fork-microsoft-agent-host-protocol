@@ -100,6 +100,7 @@ import type {
   TerminalCommandExecutedAction,
   TerminalCommandFinishedAction,
   ResourceWatchChangedAction,
+<<<<<<< HEAD
   AutomationCreateRequestedAction,
   AutomationUpdateRequestedAction,
   AutomationSetAction,
@@ -109,6 +110,12 @@ import type {
   AutomationRunSessionRemovedAction,
   AutomationRunPrimarySessionChangedAction,
   AutomationRunCancelRequestedAction,
+=======
+  SessionCanvasesChangedAction,
+  SessionOpenCanvasesChangedAction,
+  CanvasUpdatedAction,
+  CanvasCloseRequestedAction,
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 } from './actions.js';
 
 import { ActionType } from './actions.js';
@@ -167,6 +174,8 @@ export type SessionAction =
   | SessionChangesetsChangedAction
   | SessionConfigChangedAction
   | SessionMetaChangedAction
+  | SessionCanvasesChangedAction
+  | SessionOpenCanvasesChangedAction
 ;
 
 /** Union of session actions that clients may dispatch. */
@@ -205,6 +214,8 @@ export type ServerSessionAction =
   | SessionActivityChangedAction
   | SessionChangesetsChangedAction
   | SessionMetaChangedAction
+  | SessionCanvasesChangedAction
+  | SessionOpenCanvasesChangedAction
 ;
 
 /** Union of all chat-scoped actions. */
@@ -408,6 +419,7 @@ export type ServerResourceWatchAction =
   | ResourceWatchChangedAction
 ;
 
+<<<<<<< HEAD
 /** Union of all automation-scoped actions. */
 export type AutomationAction =
   | AutomationCreateRequestedAction
@@ -448,6 +460,23 @@ export type ServerAutomationRunAction =
   | AutomationRunSessionSetAction
   | AutomationRunSessionRemovedAction
   | AutomationRunPrimarySessionChangedAction
+=======
+/** Union of all canvas-scoped actions. */
+export type CanvasAction =
+  | CanvasUpdatedAction
+  | CanvasCloseRequestedAction
+;
+
+/** Union of canvas actions that clients may dispatch. */
+export type ClientCanvasAction =
+  | CanvasUpdatedAction
+  | CanvasCloseRequestedAction
+;
+
+/** Union of canvas actions that only the server may produce. */
+export type ServerCanvasAction =
+  never
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 ;
 
 // ─── Client-Dispatchable Map ─────────────────────────────────────────────────
@@ -554,6 +583,7 @@ export const IS_CLIENT_DISPATCHABLE: { readonly [K in StateAction['type']]: bool
   [ActionType.TerminalCommandExecuted]: false,
   [ActionType.TerminalCommandFinished]: false,
   [ActionType.ResourceWatchChanged]: false,
+<<<<<<< HEAD
   [ActionType.AutomationCreateRequested]: true,
   [ActionType.AutomationUpdateRequested]: true,
   [ActionType.AutomationSet]: false,
@@ -563,4 +593,10 @@ export const IS_CLIENT_DISPATCHABLE: { readonly [K in StateAction['type']]: bool
   [ActionType.AutomationRunSessionRemoved]: false,
   [ActionType.AutomationRunPrimarySessionChanged]: false,
   [ActionType.AutomationRunCancelRequested]: true,
+=======
+  [ActionType.SessionCanvasesChanged]: false,
+  [ActionType.SessionOpenCanvasesChanged]: false,
+  [ActionType.CanvasUpdated]: true,
+  [ActionType.CanvasCloseRequested]: true,
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 };

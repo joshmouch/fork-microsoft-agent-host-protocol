@@ -119,8 +119,12 @@ function mapType(tsType: string, propName?: string, containerName?: string): str
     || tsType === 'RootState | SessionState | TerminalState | ChangesetState | AnnotationsState'
     || tsType === 'RootState | SessionState | TerminalState | ChangesetState | ResourceWatchState | AnnotationsState'
     || tsType === 'RootState | SessionState | TerminalState | ChangesetState | ResourceWatchState | AnnotationsState | ChatState'
+<<<<<<< HEAD
     || tsType === 'RootState | SessionState | TerminalState | ChangesetState | ResourceWatchState | AnnotationsState | ChatState | AutomationState | AutomationRunState'
     || tsType === 'RootState | SessionState | TerminalState | ChangesetState | ResourceWatchState | AnnotationsState | ChatState | CanvasState | AutomationState | AutomationRunState'
+=======
+    || tsType === 'RootState | SessionState | TerminalState | ChangesetState | ResourceWatchState | CanvasState | AnnotationsState | ChatState'
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
     || tsType === 'RootState | SessionState | ChatState'
     || tsType === 'RootState | SessionState | ChatState | TerminalState'
     || tsType === 'RootState | SessionState | ChatState | TerminalState | ChangesetState'
@@ -684,10 +688,14 @@ const STATE_ENUMS = [
   'BackgroundWorkKind',
   'McpServerStatus', 'McpAuthRequiredReason',
   'ChangesetStatus', 'ChangesetOperationStatus', 'ChangesetOperationScope', 'ResourceChangeType',
+<<<<<<< HEAD
   'SessionOriginKind',
   'AutomationOperation', 'AutomationMisfirePolicy', 'AutomationTriggerKind',
   'AutomationDisableConditionKind',
   'AutomationRunStatus', 'AutomationRunOriginKind',
+=======
+  'CanvasAvailability', 'CanvasProviderKind',
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 ];
 
 const STATE_STRUCTS = [
@@ -748,6 +756,7 @@ const STATE_STRUCTS = [
   'AnnotationsSummary', 'AnnotationsState', 'AnnotationOrigin', 'Annotation', 'AnnotationEntry',
   'TelemetryCapabilities',
   'ResourceWatchState', 'ResourceChange',
+<<<<<<< HEAD
   'AutomationSessionOrigin', 'AutomationSchedule',
   'AutomationScheduleTrigger', 'AutomationEventTrigger',
   'AutomationTriggerEventDefinition', 'AutomationTriggerDefinition',
@@ -760,6 +769,10 @@ const STATE_STRUCTS = [
   'AutomationCompletedRunLifecycle',
   'AutomationFailedRunLifecycle', 'AutomationCancelledRunLifecycle',
   'AutomationRunSummary', 'AutomationRunState',
+=======
+  'SessionCanvasOperation', 'SessionCanvasDeclaration', 'ClientCanvasDeclaration', 'OpenCanvasRef',
+  'CanvasServerProviderSource', 'CanvasClientProviderSource', 'CanvasState',
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 ];
 
 const RESPONSE_PART_UNION: UnionConfig = {
@@ -994,6 +1007,17 @@ const BACKGROUND_WORK_UNION: UnionConfig = {
   ],
 };
 
+const CANVAS_PROVIDER_SOURCE_UNION: UnionConfig = {
+  name: 'CanvasProviderSource',
+  discriminantField: 'kind',
+  // Open union: future protocol versions may add new canvas provider kinds.
+  allowUnknown: true,
+  variants: [
+    { caseName: 'server', structName: 'CanvasServerProviderSource', discriminantValue: 'server' },
+    { caseName: 'client', structName: 'CanvasClientProviderSource', discriminantValue: 'client' },
+  ],
+};
+
 function generateToolResultContentUnion(): string {
   return `public enum ToolResultContent: Codable, Sendable {
     case text(ToolResultTextContent)
@@ -1109,7 +1133,11 @@ public enum ToolInput: Codable, Sendable {
 }
 
 function generateSnapshotState(): string {
+<<<<<<< HEAD
   return `/// The state payload of a snapshot.
+=======
+  return `/// The state payload of a snapshot — root, session, chat, terminal, changeset, resource-watch, canvas, or annotations state.
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 public enum SnapshotState: Codable, Sendable {
     case root(RootState)
     case session(SessionState)
@@ -1118,6 +1146,7 @@ public enum SnapshotState: Codable, Sendable {
     case terminal(TerminalState)
     case changeset(ChangesetState)
     case resourceWatch(ResourceWatchState)
+    case canvas(CanvasState)
     case annotations(AnnotationsState)
     case automations(AutomationState)
     case automationRun(AutomationRunState)
@@ -1140,6 +1169,8 @@ public enum SnapshotState: Codable, Sendable {
             self = .changeset(changeset)
         } else if let resourceWatch = try? ResourceWatchState(from: decoder) {
             self = .resourceWatch(resourceWatch)
+        } else if let canvas = try? CanvasState(from: decoder) {
+            self = .canvas(canvas)
         } else if let annotations = try? AnnotationsState(from: decoder) {
             self = .annotations(annotations)
         } else if let automations = try? AutomationState(from: decoder) {
@@ -1160,6 +1191,7 @@ public enum SnapshotState: Codable, Sendable {
         case .terminal(let state): try state.encode(to: encoder)
         case .changeset(let state): try state.encode(to: encoder)
         case .resourceWatch(let state): try state.encode(to: encoder)
+        case .canvas(let state): try state.encode(to: encoder)
         case .annotations(let state): try state.encode(to: encoder)
         case .automations(let state): try state.encode(to: encoder)
         case .automationRun(let state): try state.encode(to: encoder)
@@ -1386,6 +1418,8 @@ function generateStateFile(project: Project): string {
   lines.push('');
   lines.push(generateDiscriminatedUnion(project, AUTOMATION_RUN_LIFECYCLE_UNION));
   lines.push('');
+  lines.push(generateDiscriminatedUnion(CANVAS_PROVIDER_SOURCE_UNION));
+  lines.push('');
   lines.push(generateToolResultContentUnion());
   lines.push('');
   lines.push(generateSnapshotState());
@@ -1438,6 +1472,8 @@ const ACTION_VARIANTS: { type: string; caseName: string; tsInterface: string }[]
   { type: 'session/activityChanged', caseName: 'sessionActivityChanged', tsInterface: 'SessionActivityChangedAction' },
   { type: 'session/changesetsChanged', caseName: 'sessionChangesetsChanged', tsInterface: 'SessionChangesetsChangedAction' },
   { type: 'session/serverToolsChanged', caseName: 'sessionServerToolsChanged', tsInterface: 'SessionServerToolsChangedAction' },
+  { type: 'session/canvasesChanged', caseName: 'sessionCanvasesChanged', tsInterface: 'SessionCanvasesChangedAction' },
+  { type: 'session/openCanvasesChanged', caseName: 'sessionOpenCanvasesChanged', tsInterface: 'SessionOpenCanvasesChangedAction' },
   { type: 'session/activeClientSet', caseName: 'sessionActiveClientSet', tsInterface: 'SessionActiveClientSetAction' },
   { type: 'session/activeClientRemoved', caseName: 'sessionActiveClientRemoved', tsInterface: 'SessionActiveClientRemovedAction' },
   { type: 'session/workingDirectorySet', caseName: 'sessionWorkingDirectorySet', tsInterface: 'SessionWorkingDirectorySetAction' },
@@ -1495,6 +1531,7 @@ const ACTION_VARIANTS: { type: string; caseName: string; tsInterface: string }[]
   { type: 'terminal/commandExecuted', caseName: 'terminalCommandExecuted', tsInterface: 'TerminalCommandExecutedAction' },
   { type: 'terminal/commandFinished', caseName: 'terminalCommandFinished', tsInterface: 'TerminalCommandFinishedAction' },
   { type: 'resourceWatch/changed', caseName: 'resourceWatchChanged', tsInterface: 'ResourceWatchChangedAction' },
+<<<<<<< HEAD
   { type: 'automation/createRequested', caseName: 'automationCreateRequested', tsInterface: 'AutomationCreateRequestedAction' },
   { type: 'automation/updateRequested', caseName: 'automationUpdateRequested', tsInterface: 'AutomationUpdateRequestedAction' },
   { type: 'automation/set', caseName: 'automationSet', tsInterface: 'AutomationSetAction' },
@@ -1504,6 +1541,10 @@ const ACTION_VARIANTS: { type: string; caseName: string; tsInterface: string }[]
   { type: 'automationRun/sessionRemoved', caseName: 'automationRunSessionRemoved', tsInterface: 'AutomationRunSessionRemovedAction' },
   { type: 'automationRun/primarySessionChanged', caseName: 'automationRunPrimarySessionChanged', tsInterface: 'AutomationRunPrimarySessionChangedAction' },
   { type: 'automationRun/cancelRequested', caseName: 'automationRunCancelRequested', tsInterface: 'AutomationRunCancelRequestedAction' },
+=======
+  { type: 'canvas/updated', caseName: 'canvasUpdated', tsInterface: 'CanvasUpdatedAction' },
+  { type: 'canvas/closeRequested', caseName: 'canvasCloseRequested', tsInterface: 'CanvasCloseRequestedAction' },
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 ];
 
 /** Merged struct for the approved/denied tool call confirmed action */
@@ -1706,9 +1747,15 @@ const COMMAND_STRUCTS = [
   'CompletionsParams', 'CompletionItem', 'CompletionsResult',
   'InvokeChangesetOperationParams', 'InvokeChangesetOperationResult',
   'ChangesetOperationFollowUp',
+<<<<<<< HEAD
   'ListAutomationTriggerDefinitionsParams', 'ListAutomationTriggerDefinitionsResult',
   'RunAutomationParams', 'RunAutomationResult',
   'FetchAutomationRunsParams', 'FetchAutomationRunsResult',
+=======
+  'CanvasOpenParams', 'CanvasOpenResult',
+  'CanvasInvokeOperationParams', 'CanvasInvokeOperationResult',
+  'CanvasCloseParams',
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 ];
 
 const RECONNECT_RESULT_UNION: UnionConfig = {
@@ -2039,11 +2086,15 @@ function generateErrorsFile(project: Project): string {
   lines.push('    public static let permissionDenied = -32009');
   lines.push('    /// The target resource already exists and the operation does not allow overwriting');
   lines.push('    public static let alreadyExists = -32010');
+  lines.push('    /// An optimistic-concurrency precondition failed: a request precondition token no longer matches the resource state');
+  lines.push('    public static let conflict = -32011');
+  lines.push('    /// A canvas provider request (canvasOpen, canvasInvokeOperation, or canvasClose) failed; `data` carries a provider-defined `{ code, message }`');
+  lines.push('    public static let canvasProviderError = -32012');
   lines.push('}');
   lines.push('');
 
   lines.push('// MARK: - Error Detail Payloads\n');
-  for (const ifaceName of ['AuthRequiredErrorData', 'PermissionDeniedErrorData', 'UnsupportedProtocolVersionErrorData']) {
+  for (const ifaceName of ['AuthRequiredErrorData', 'PermissionDeniedErrorData', 'UnsupportedProtocolVersionErrorData', 'CanvasProviderErrorData']) {
     try {
       lines.push(generateStructFromInterface(project, ifaceName));
       lines.push('');
@@ -2428,11 +2479,16 @@ function checkExhaustiveness(project: Project): void {
     'ToolCallRiskAssessment',       // TOOL_CALL_RISK_ASSESSMENT_UNION discriminated union
     'TerminalLifecycleState',       // TERMINAL_LIFECYCLE_STATE_UNION discriminated union
     'SessionInputRequest',          // SESSION_INPUT_REQUEST_UNION discriminated union
+<<<<<<< HEAD
     'BackgroundWork',               // BACKGROUND_WORK_UNION discriminated union
+=======
+    'CanvasProviderSource',         // CANVAS_PROVIDER_SOURCE_UNION discriminated union
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
     'ToolCallConfirmationState',    // TOOL_CALL_CONFIRMATION_STATE_UNION discriminated union
     'AuthRequiredErrorData',        // emitted by generateErrorsFile()
     'PermissionDeniedErrorData',    // emitted by generateErrorsFile()
     'UnsupportedProtocolVersionErrorData', // emitted by generateErrorsFile()
+    'CanvasProviderErrorData',      // emitted by generateErrorsFile()
     'AhpError',                     // typed via JsonRpcError; not a Swift struct
     'AhpErrorDetailsMap',           // type-level mapping; not a Swift struct
     'AhpErrorCode',                 // type-level alias over AhpErrorCodes const enum

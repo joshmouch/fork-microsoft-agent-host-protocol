@@ -34,8 +34,12 @@ function readChannelSources(baseName: string): string {
     'channels-changeset',
     'channels-annotations',
     'channels-resource-watch',
+<<<<<<< HEAD
     'channels-automation',
     'channels-automation-run',
+=======
+    'channels-canvas',
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
   ];
   return dirs
     .map(dir => {

@@ -19,9 +19,13 @@ public actor AHPStateMirror {
     public private(set) var changesets: [String: ChangesetState] = [:]
     public private(set) var annotations: [String: AnnotationsState] = [:]
     public private(set) var resourceWatches: [String: ResourceWatchState] = [:]
+<<<<<<< HEAD
     public private(set) var automationCatalog = AutomationState(entries: [])
     public private(set) var automations: [String: AutomationEntry] = [:]
     public private(set) var automationRuns: [String: AutomationRunState] = [:]
+=======
+    public private(set) var canvases: [String: CanvasState] = [:]
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 
     public init() {}
 
@@ -55,6 +59,11 @@ public actor AHPStateMirror {
         if channel.hasPrefix("ahp-terminal:"), var terminal = terminals[channel] {
             terminal = terminalReducer(state: terminal, action: action)
             terminals[channel] = terminal
+            return
+        }
+        if channel.hasPrefix("ahp-canvas:"), var canvas = canvases[channel] {
+            canvas = canvasReducer(state: canvas, action: action)
+            canvases[channel] = canvas
             return
         }
         if changesets[channel] != nil {
@@ -102,6 +111,8 @@ public actor AHPStateMirror {
             changesets[snapshot.resource] = state
         case .resourceWatch(let state):
             resourceWatches[snapshot.resource] = state
+        case .canvas(let state):
+            canvases[snapshot.resource] = state
         case .annotations(let state):
             annotations[snapshot.resource] = state
         case .automations(let state):
@@ -130,8 +141,12 @@ public actor AHPStateMirror {
         changesets.removeAll()
         annotations.removeAll()
         resourceWatches.removeAll()
+<<<<<<< HEAD
         automationCatalog = AutomationState(entries: [])
         automations.removeAll()
         automationRuns.removeAll()
+=======
+        canvases.removeAll()
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
     }
 }

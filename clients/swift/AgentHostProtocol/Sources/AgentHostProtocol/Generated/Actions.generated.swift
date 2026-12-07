@@ -5,6 +5,7 @@ import Foundation
 // MARK: - ActionType
 
 /// Discriminant values for all state actions.
+<<<<<<< HEAD
 public enum ActionType: Codable, Sendable, Equatable {
     case rootAgentsChanged
     case rootActiveSessionsChanged
@@ -341,6 +342,92 @@ public enum ActionType: Codable, Sendable, Equatable {
         case .unknown(let raw): try container.encode(raw)
         }
     }
+=======
+public enum ActionType: String, Codable, Sendable {
+    case rootAgentsChanged = "root/agentsChanged"
+    case rootActiveSessionsChanged = "root/activeSessionsChanged"
+    case sessionReady = "session/ready"
+    case sessionCreationFailed = "session/creationFailed"
+    case sessionChatAdded = "session/chatAdded"
+    case sessionChatRemoved = "session/chatRemoved"
+    case sessionChatUpdated = "session/chatUpdated"
+    case sessionDefaultChatChanged = "session/defaultChatChanged"
+    case chatTurnStarted = "chat/turnStarted"
+    case chatDelta = "chat/delta"
+    case chatResponsePart = "chat/responsePart"
+    case chatToolCallStart = "chat/toolCallStart"
+    case chatToolCallDelta = "chat/toolCallDelta"
+    case chatToolCallReady = "chat/toolCallReady"
+    case chatToolCallConfirmed = "chat/toolCallConfirmed"
+    case chatToolCallComplete = "chat/toolCallComplete"
+    case chatToolCallResultConfirmed = "chat/toolCallResultConfirmed"
+    case chatToolCallContentChanged = "chat/toolCallContentChanged"
+    case chatTurnComplete = "chat/turnComplete"
+    case chatTurnCancelled = "chat/turnCancelled"
+    case chatError = "chat/error"
+    case chatActivityChanged = "chat/activityChanged"
+    case sessionTitleChanged = "session/titleChanged"
+    case chatUsage = "chat/usage"
+    case chatReasoning = "chat/reasoning"
+    case sessionServerToolsChanged = "session/serverToolsChanged"
+    case sessionActiveClientSet = "session/activeClientSet"
+    case sessionActiveClientRemoved = "session/activeClientRemoved"
+    case sessionInputNeededSet = "session/inputNeededSet"
+    case sessionInputNeededRemoved = "session/inputNeededRemoved"
+    case chatPendingMessageSet = "chat/pendingMessageSet"
+    case chatPendingMessageRemoved = "chat/pendingMessageRemoved"
+    case chatQueuedMessagesReordered = "chat/queuedMessagesReordered"
+    case chatDraftChanged = "chat/draftChanged"
+    case chatInputRequested = "chat/inputRequested"
+    case chatInputAnswerChanged = "chat/inputAnswerChanged"
+    case chatInputCompleted = "chat/inputCompleted"
+    case sessionCustomizationsChanged = "session/customizationsChanged"
+    case sessionCustomizationToggled = "session/customizationToggled"
+    case sessionCustomizationUpdated = "session/customizationUpdated"
+    case sessionCustomizationRemoved = "session/customizationRemoved"
+    case sessionMcpServerStateChanged = "session/mcpServerStateChanged"
+    case sessionMcpServerStartRequested = "session/mcpServerStartRequested"
+    case sessionMcpServerStopRequested = "session/mcpServerStopRequested"
+    case chatTruncated = "chat/truncated"
+    case chatTurnsLoaded = "chat/turnsLoaded"
+    case sessionIsReadChanged = "session/isReadChanged"
+    case sessionIsArchivedChanged = "session/isArchivedChanged"
+    case sessionActivityChanged = "session/activityChanged"
+    case sessionChangesetsChanged = "session/changesetsChanged"
+    case sessionConfigChanged = "session/configChanged"
+    case sessionMetaChanged = "session/metaChanged"
+    case changesetStatusChanged = "changeset/statusChanged"
+    case changesetFileSet = "changeset/fileSet"
+    case changesetFileRemoved = "changeset/fileRemoved"
+    case changesetFilesReviewChanged = "changeset/filesReviewChanged"
+    case changesetContentChanged = "changeset/contentChanged"
+    case changesetOperationsChanged = "changeset/operationsChanged"
+    case changesetOperationStatusChanged = "changeset/operationStatusChanged"
+    case changesetCleared = "changeset/cleared"
+    case annotationsSet = "annotations/set"
+    case annotationsUpdated = "annotations/updated"
+    case annotationsRemoved = "annotations/removed"
+    case annotationsEntrySet = "annotations/entrySet"
+    case annotationsEntryRemoved = "annotations/entryRemoved"
+    case rootTerminalsChanged = "root/terminalsChanged"
+    case rootConfigChanged = "root/configChanged"
+    case terminalData = "terminal/data"
+    case terminalInput = "terminal/input"
+    case terminalResized = "terminal/resized"
+    case terminalClaimed = "terminal/claimed"
+    case terminalTitleChanged = "terminal/titleChanged"
+    case terminalCwdChanged = "terminal/cwdChanged"
+    case terminalExited = "terminal/exited"
+    case terminalCleared = "terminal/cleared"
+    case terminalCommandDetectionAvailable = "terminal/commandDetectionAvailable"
+    case terminalCommandExecuted = "terminal/commandExecuted"
+    case terminalCommandFinished = "terminal/commandFinished"
+    case resourceWatchChanged = "resourceWatch/changed"
+    case sessionCanvasesChanged = "session/canvasesChanged"
+    case sessionOpenCanvasesChanged = "session/openCanvasesChanged"
+    case canvasUpdated = "canvas/updated"
+    case canvasCloseRequested = "canvas/closeRequested"
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 }
 
 // MARK: - Action Infrastructure
@@ -1463,6 +1550,34 @@ public struct SessionServerToolsChangedAction: Codable, Sendable {
     }
 }
 
+public struct SessionCanvasesChangedAction: Codable, Sendable {
+    public var type: ActionType
+    /// Updated canvas registry (full replacement).
+    public var canvases: [SessionCanvasDeclaration]
+
+    public init(
+        type: ActionType,
+        canvases: [SessionCanvasDeclaration]
+    ) {
+        self.type = type
+        self.canvases = canvases
+    }
+}
+
+public struct SessionOpenCanvasesChangedAction: Codable, Sendable {
+    public var type: ActionType
+    /// Updated open-instance catalogue (full replacement).
+    public var openCanvases: [OpenCanvasRef]
+
+    public init(
+        type: ActionType,
+        openCanvases: [OpenCanvasRef]
+    ) {
+        self.type = type
+        self.openCanvases = openCanvases
+    }
+}
+
 public struct SessionActiveClientSetAction: Codable, Sendable {
     public var type: ActionType
     /// The active client to add or update, matched by `clientId`.
@@ -2384,6 +2499,7 @@ public struct ResourceWatchChangedAction: Codable, Sendable {
     }
 }
 
+<<<<<<< HEAD
 public struct AutomationCreateRequestedAction: Codable, Sendable {
     public var type: ActionType
     /// Client-chosen `ahp-automation:` URI that becomes {@link AutomationEntry.resource}.
@@ -2505,6 +2621,35 @@ public struct AutomationRunPrimarySessionChangedAction: Codable, Sendable {
 }
 
 public struct AutomationRunCancelRequestedAction: Codable, Sendable {
+=======
+public struct CanvasUpdatedAction: Codable, Sendable {
+    public var type: ActionType
+    /// New title. Absent preserves the current title.
+    public var title: String?
+    /// New activity description. Absent preserves the current activity.
+    public var activity: String?
+    /// New content address. Absent preserves the current contentUri.
+    public var contentUri: String?
+    /// New availability. Absent preserves the current availability.
+    public var availability: CanvasAvailability?
+
+    public init(
+        type: ActionType,
+        title: String? = nil,
+        activity: String? = nil,
+        contentUri: String? = nil,
+        availability: CanvasAvailability? = nil
+    ) {
+        self.type = type
+        self.title = title
+        self.activity = activity
+        self.contentUri = contentUri
+        self.availability = availability
+    }
+}
+
+public struct CanvasCloseRequestedAction: Codable, Sendable {
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
     public var type: ActionType
 
     public init(
@@ -2617,6 +2762,8 @@ public enum StateAction: Codable, Sendable {
     case sessionActivityChanged(SessionActivityChangedAction)
     case sessionChangesetsChanged(SessionChangesetsChangedAction)
     case sessionServerToolsChanged(SessionServerToolsChangedAction)
+    case sessionCanvasesChanged(SessionCanvasesChangedAction)
+    case sessionOpenCanvasesChanged(SessionOpenCanvasesChangedAction)
     case sessionActiveClientSet(SessionActiveClientSetAction)
     case sessionActiveClientRemoved(SessionActiveClientRemovedAction)
     case sessionWorkingDirectorySet(SessionWorkingDirectorySetAction)
@@ -2674,6 +2821,7 @@ public enum StateAction: Codable, Sendable {
     case terminalCommandExecuted(TerminalCommandExecutedAction)
     case terminalCommandFinished(TerminalCommandFinishedAction)
     case resourceWatchChanged(ResourceWatchChangedAction)
+<<<<<<< HEAD
     case automationCreateRequested(AutomationCreateRequestedAction)
     case automationUpdateRequested(AutomationUpdateRequestedAction)
     case automationSet(AutomationSetAction)
@@ -2683,6 +2831,10 @@ public enum StateAction: Codable, Sendable {
     case automationRunSessionRemoved(AutomationRunSessionRemovedAction)
     case automationRunPrimarySessionChanged(AutomationRunPrimarySessionChangedAction)
     case automationRunCancelRequested(AutomationRunCancelRequestedAction)
+=======
+    case canvasUpdated(CanvasUpdatedAction)
+    case canvasCloseRequested(CanvasCloseRequestedAction)
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
     /// Unknown or future action type; reducers treat this as a no-op.
     /// The raw payload (including its `type` discriminant) is preserved
     /// as an `AnyCodable` so a decode→encode round-trip re-emits it
@@ -2775,6 +2927,10 @@ public enum StateAction: Codable, Sendable {
             self = .sessionChangesetsChanged(try SessionChangesetsChangedAction(from: decoder))
         case "session/serverToolsChanged":
             self = .sessionServerToolsChanged(try SessionServerToolsChangedAction(from: decoder))
+        case "session/canvasesChanged":
+            self = .sessionCanvasesChanged(try SessionCanvasesChangedAction(from: decoder))
+        case "session/openCanvasesChanged":
+            self = .sessionOpenCanvasesChanged(try SessionOpenCanvasesChangedAction(from: decoder))
         case "session/activeClientSet":
             self = .sessionActiveClientSet(try SessionActiveClientSetAction(from: decoder))
         case "session/activeClientRemoved":
@@ -2889,6 +3045,7 @@ public enum StateAction: Codable, Sendable {
             self = .terminalCommandFinished(try TerminalCommandFinishedAction(from: decoder))
         case "resourceWatch/changed":
             self = .resourceWatchChanged(try ResourceWatchChangedAction(from: decoder))
+<<<<<<< HEAD
         case "automation/createRequested":
             self = .automationCreateRequested(try AutomationCreateRequestedAction(from: decoder))
         case "automation/updateRequested":
@@ -2907,6 +3064,12 @@ public enum StateAction: Codable, Sendable {
             self = .automationRunPrimarySessionChanged(try AutomationRunPrimarySessionChangedAction(from: decoder))
         case "automationRun/cancelRequested":
             self = .automationRunCancelRequested(try AutomationRunCancelRequestedAction(from: decoder))
+=======
+        case "canvas/updated":
+            self = .canvasUpdated(try CanvasUpdatedAction(from: decoder))
+        case "canvas/closeRequested":
+            self = .canvasCloseRequested(try CanvasCloseRequestedAction(from: decoder))
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
         default:
             self = .unknown(try AnyCodable(from: decoder))
         }
@@ -2954,6 +3117,8 @@ public enum StateAction: Codable, Sendable {
         case .sessionActivityChanged(let v): try v.encode(to: encoder)
         case .sessionChangesetsChanged(let v): try v.encode(to: encoder)
         case .sessionServerToolsChanged(let v): try v.encode(to: encoder)
+        case .sessionCanvasesChanged(let v): try v.encode(to: encoder)
+        case .sessionOpenCanvasesChanged(let v): try v.encode(to: encoder)
         case .sessionActiveClientSet(let v): try v.encode(to: encoder)
         case .sessionActiveClientRemoved(let v): try v.encode(to: encoder)
         case .sessionWorkingDirectorySet(let v): try v.encode(to: encoder)
@@ -3011,6 +3176,7 @@ public enum StateAction: Codable, Sendable {
         case .terminalCommandExecuted(let v): try v.encode(to: encoder)
         case .terminalCommandFinished(let v): try v.encode(to: encoder)
         case .resourceWatchChanged(let v): try v.encode(to: encoder)
+<<<<<<< HEAD
         case .automationCreateRequested(let v): try v.encode(to: encoder)
         case .automationUpdateRequested(let v): try v.encode(to: encoder)
         case .automationSet(let v): try v.encode(to: encoder)
@@ -3020,6 +3186,10 @@ public enum StateAction: Codable, Sendable {
         case .automationRunSessionRemoved(let v): try v.encode(to: encoder)
         case .automationRunPrimarySessionChanged(let v): try v.encode(to: encoder)
         case .automationRunCancelRequested(let v): try v.encode(to: encoder)
+=======
+        case .canvasUpdated(let v): try v.encode(to: encoder)
+        case .canvasCloseRequested(let v): try v.encode(to: encoder)
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
         case .unknown(let value): try value.encode(to: encoder)
         }
     }

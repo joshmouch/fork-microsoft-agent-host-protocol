@@ -196,6 +196,7 @@ export const ACTION_INTRODUCED_IN: { readonly [K in StateAction['type']]: string
   [ActionType.TerminalCommandExecuted]: '0.1.0',
   [ActionType.TerminalCommandFinished]: '0.1.0',
   [ActionType.ResourceWatchChanged]: '0.2.0',
+<<<<<<< HEAD
   [ActionType.AutomationCreateRequested]: '0.8.0',
   [ActionType.AutomationUpdateRequested]: '0.8.0',
   [ActionType.AutomationSet]: '0.8.0',
@@ -205,6 +206,12 @@ export const ACTION_INTRODUCED_IN: { readonly [K in StateAction['type']]: string
   [ActionType.AutomationRunSessionRemoved]: '0.8.0',
   [ActionType.AutomationRunPrimarySessionChanged]: '0.8.0',
   [ActionType.AutomationRunCancelRequested]: '0.8.0',
+=======
+  [ActionType.SessionCanvasesChanged]: '0.6.0',
+  [ActionType.SessionOpenCanvasesChanged]: '0.6.0',
+  [ActionType.CanvasUpdated]: '0.6.0',
+  [ActionType.CanvasCloseRequested]: '0.6.0',
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 };
 
 /**

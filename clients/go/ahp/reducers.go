@@ -1009,6 +1009,12 @@ func ApplyActionToSession(state *ahptypes.SessionState, action ahptypes.StateAct
 	case *ahptypes.SessionServerToolsChangedAction:
 		state.ServerTools = append([]ahptypes.ToolDefinition(nil), a.Tools...)
 		return ReduceOutcomeApplied
+	case *ahptypes.SessionCanvasesChangedAction:
+		state.Canvases = append([]ahptypes.SessionCanvasDeclaration(nil), a.Canvases...)
+		return ReduceOutcomeApplied
+	case *ahptypes.SessionOpenCanvasesChangedAction:
+		state.OpenCanvases = append([]ahptypes.OpenCanvasRef(nil), a.OpenCanvases...)
+		return ReduceOutcomeApplied
 	case *ahptypes.SessionActiveClientSetAction:
 		for i := range state.ActiveClients {
 			if state.ActiveClients[i].ClientId == a.ActiveClient.ClientId {
@@ -1985,6 +1991,7 @@ func ApplyActionToResourceWatch(state *ahptypes.ResourceWatchState, action ahpty
 	return ReduceOutcomeOutOfScope
 }
 
+<<<<<<< HEAD
 // ApplyActionToAutomation applies an action to automation catalogue state.
 func ApplyActionToAutomation(state *ahptypes.AutomationState, action ahptypes.StateAction) ReduceOutcome {
 	switch a := action.Value.(type) {
@@ -2041,6 +2048,32 @@ func ApplyActionToAutomationRun(state *ahptypes.AutomationRunState, action ahpty
 		state.PrimarySession = a.PrimarySession
 		return ReduceOutcomeApplied
 	case *ahptypes.AutomationRunCancelRequestedAction:
+=======
+// ApplyActionToCanvas applies action to the [ahptypes.CanvasState] in
+// place. `canvas/updated` is a sparse merge — a presented field
+// (title, status, url, availability) overwrites the corresponding
+// state field and an absent field preserves the current value.
+// `canvas/closeRequested` is a side-effect-only client→host signal the
+// host acts on out of band, so it leaves the state unchanged. Returns
+// [ReduceOutcomeOutOfScope] for actions that target a different state tree.
+func ApplyActionToCanvas(state *ahptypes.CanvasState, action ahptypes.StateAction) ReduceOutcome {
+	switch a := action.Value.(type) {
+	case *ahptypes.CanvasUpdatedAction:
+		if a.Title != nil {
+			state.Title = a.Title
+		}
+		if a.Status != nil {
+			state.Status = a.Status
+		}
+		if a.ContentUri != nil {
+			state.ContentUri = a.ContentUri
+		}
+		if a.Availability != nil {
+			state.Availability = *a.Availability
+		}
+		return ReduceOutcomeApplied
+	case *ahptypes.CanvasCloseRequestedAction:
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 		return ReduceOutcomeNoOp
 	}
 	return ReduceOutcomeOutOfScope

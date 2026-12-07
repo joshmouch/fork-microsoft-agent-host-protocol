@@ -78,9 +78,15 @@ type _ExpectedCommands =
   | 'sessionConfigCompletions'
   | 'completions'
   | 'invokeChangesetOperation'
+<<<<<<< HEAD
   | 'listAutomationTriggerDefinitions'
   | 'runAutomation'
   | 'fetchAutomationRuns';
+=======
+  | 'canvasOpen'
+  | 'canvasInvokeOperation'
+  | 'canvasClose';
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 
 /** All methods annotated `@messageType Notification` (client → server). */
 type _ExpectedClientNotifications =
@@ -110,7 +116,10 @@ type _ExpectedServerCommands =
   | 'resourceResolve'
   | 'resourceMkdir'
   | 'resourceRequest'
-  | 'createResourceWatch';
+  | 'createResourceWatch'
+  | 'canvasOpen'
+  | 'canvasInvokeOperation'
+  | 'canvasClose';
 
 // ─── Assertions ──────────────────────────────────────────────────────────────
 

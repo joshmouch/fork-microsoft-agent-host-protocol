@@ -153,8 +153,12 @@ function mapType(tsType: string): string {
     tsType === 'RootState | SessionState | TerminalState | ChangesetState | AnnotationsState' ||
     tsType === 'RootState | SessionState | TerminalState | ChangesetState | ResourceWatchState | AnnotationsState' ||
     tsType === 'RootState | SessionState | TerminalState | ChangesetState | ResourceWatchState | AnnotationsState | ChatState' ||
+<<<<<<< HEAD
     tsType === 'RootState | SessionState | TerminalState | ChangesetState | ResourceWatchState | AnnotationsState | ChatState | AutomationState | AutomationRunState' ||
     tsType === 'RootState | SessionState | TerminalState | ChangesetState | ResourceWatchState | AnnotationsState | ChatState | CanvasState | AutomationState | AutomationRunState' ||
+=======
+    tsType === 'RootState | SessionState | TerminalState | ChangesetState | ResourceWatchState | CanvasState | AnnotationsState | ChatState' ||
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
     tsType === 'RootState | SessionState | ChatState' ||
     tsType === 'RootState | SessionState | ChatState | TerminalState' ||
     tsType === 'RootState | SessionState | ChatState | TerminalState | ChangesetState' ||
@@ -832,7 +836,12 @@ internal object ToolInputSerializer : KSerializer<ToolInput> {
 
 function generateSnapshotState(): string {
   return `/**
+<<<<<<< HEAD
  * The state payload of a snapshot.
+=======
+ * The state payload of a snapshot — root, session, chat, terminal, changeset,
+ * resource-watch, canvas, or annotations state.
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
  */
 @Serializable(with = SnapshotStateSerializer::class)
 sealed interface SnapshotState {
@@ -843,6 +852,7 @@ sealed interface SnapshotState {
     @JvmInline value class Terminal(val value: TerminalState) : SnapshotState
     @JvmInline value class Changeset(val value: ChangesetState) : SnapshotState
     @JvmInline value class ResourceWatch(val value: ResourceWatchState) : SnapshotState
+    @JvmInline value class Canvas(val value: CanvasState) : SnapshotState
     @JvmInline value class Annotations(val value: AnnotationsState) : SnapshotState
     @JvmInline value class Automations(val value: AutomationState) : SnapshotState
     @JvmInline value class AutomationRun(val value: AutomationRunState) : SnapshotState
@@ -863,7 +873,8 @@ internal object SnapshotStateSerializer : KSerializer<SnapshotState> {
         // required \`entries\`; SessionState has required
         // \`lifecycle\`; ChatState has required \`turns\`; ChangesetState has
         // required \`status\` + \`files\`; ResourceWatchState has required
-        // \`root\` + \`recursive\`; AnnotationsState has required \`annotations\`
+        // \`root\` + \`recursive\`; CanvasState has required \`canvasId\` +
+        // \`provider\`; AnnotationsState has required \`annotations\`
         // (checked after session, whose optional annotations summary reuses the
         // key); TerminalState has required \`content\`; RootState is the
         // catch-all.
@@ -880,6 +891,8 @@ internal object SnapshotStateSerializer : KSerializer<SnapshotState> {
                 SnapshotState.Changeset(input.json.decodeFromJsonElement(ChangesetState.serializer(), element))
             obj.containsKey("root") && obj.containsKey("recursive") ->
                 SnapshotState.ResourceWatch(input.json.decodeFromJsonElement(ResourceWatchState.serializer(), element))
+            obj.containsKey("canvasId") && obj.containsKey("provider") ->
+                SnapshotState.Canvas(input.json.decodeFromJsonElement(CanvasState.serializer(), element))
             obj.containsKey("annotations") ->
                 SnapshotState.Annotations(input.json.decodeFromJsonElement(AnnotationsState.serializer(), element))
             obj.containsKey("content") ->
@@ -899,6 +912,7 @@ internal object SnapshotStateSerializer : KSerializer<SnapshotState> {
             is SnapshotState.Terminal -> output.json.encodeToJsonElement(TerminalState.serializer(), value.value)
             is SnapshotState.Changeset -> output.json.encodeToJsonElement(ChangesetState.serializer(), value.value)
             is SnapshotState.ResourceWatch -> output.json.encodeToJsonElement(ResourceWatchState.serializer(), value.value)
+            is SnapshotState.Canvas -> output.json.encodeToJsonElement(CanvasState.serializer(), value.value)
             is SnapshotState.Annotations -> output.json.encodeToJsonElement(AnnotationsState.serializer(), value.value)
             is SnapshotState.Automations -> output.json.encodeToJsonElement(AutomationState.serializer(), value.value)
             is SnapshotState.AutomationRun -> output.json.encodeToJsonElement(AutomationRunState.serializer(), value.value)
@@ -983,10 +997,14 @@ const STATE_ENUMS = [
   'BackgroundWorkKind',
   'McpServerStatus', 'McpAuthRequiredReason',
   'ChangesetStatus', 'ChangesetOperationStatus', 'ChangesetOperationScope', 'ResourceChangeType',
+<<<<<<< HEAD
   'SessionOriginKind',
   'AutomationOperation', 'AutomationMisfirePolicy', 'AutomationTriggerKind',
   'AutomationDisableConditionKind',
   'AutomationRunStatus', 'AutomationRunOriginKind',
+=======
+  'CanvasAvailability', 'CanvasProviderKind',
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 ];
 
 const STATE_STRUCTS = [
@@ -1047,6 +1065,7 @@ const STATE_STRUCTS = [
   'AnnotationsSummary', 'AnnotationsState', 'AnnotationOrigin', 'Annotation', 'AnnotationEntry',
   'TelemetryCapabilities',
   'ResourceWatchState', 'ResourceChange',
+<<<<<<< HEAD
   'AutomationSessionOrigin', 'AutomationSchedule',
   'AutomationScheduleTrigger', 'AutomationEventTrigger',
   'AutomationTriggerEventDefinition', 'AutomationTriggerDefinition',
@@ -1059,6 +1078,10 @@ const STATE_STRUCTS = [
   'AutomationCompletedRunLifecycle',
   'AutomationFailedRunLifecycle', 'AutomationCancelledRunLifecycle',
   'AutomationRunSummary', 'AutomationRunState',
+=======
+  'SessionCanvasOperation', 'SessionCanvasDeclaration', 'ClientCanvasDeclaration', 'OpenCanvasRef',
+  'CanvasServerProviderSource', 'CanvasClientProviderSource', 'CanvasState',
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 ];
 
 const RESPONSE_PART_UNION: UnionConfig = {
@@ -1332,16 +1355,26 @@ const SESSION_INPUT_REQUEST_UNION: UnionConfig = {
   unknown: true,
 };
 
+<<<<<<< HEAD
 const BACKGROUND_WORK_UNION: UnionConfig = {
   name: 'BackgroundWork',
   discriminantField: 'kind',
   variants: [
     { caseName: 'Shell', structName: 'BackgroundShellWork', discriminantValue: 'shell' },
     { caseName: 'Subagent', structName: 'BackgroundSubagentWork', discriminantValue: 'subagent' },
+=======
+const CANVAS_PROVIDER_SOURCE_UNION: UnionConfig = {
+  name: 'CanvasProviderSource',
+  discriminantField: 'kind',
+  variants: [
+    { caseName: 'Server', structName: 'CanvasServerProviderSource', discriminantValue: 'server' },
+    { caseName: 'Client', structName: 'CanvasClientProviderSource', discriminantValue: 'client' },
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
   ],
   unknown: true,
 };
 
+<<<<<<< HEAD
 const SESSION_ORIGIN_UNION: UnionConfig = {
   name: 'SessionOrigin',
   discriminantField: 'kind',
@@ -1394,6 +1427,8 @@ const AUTOMATION_RUN_LIFECYCLE_UNION: UnionConfig = {
   injectDiscriminantOnSerialize: true,
 };
 
+=======
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 function generateStateFile(project: Project): string {
   const lines: string[] = [GENERATED_HEADER];
 
@@ -1488,6 +1523,8 @@ function generateStateFile(project: Project): string {
   lines.push('');
   lines.push(generateDiscriminatedUnion(project, AUTOMATION_RUN_LIFECYCLE_UNION));
   lines.push('');
+  lines.push(generateDiscriminatedUnion(CANVAS_PROVIDER_SOURCE_UNION));
+  lines.push('');
   lines.push(generateToolResultContentUnion());
   lines.push('');
   lines.push(generateSnapshotState());
@@ -1539,6 +1576,8 @@ const ACTION_VARIANTS: { type: string; caseName: string; tsInterface: string }[]
   { type: 'session/activityChanged', caseName: 'SessionActivityChanged', tsInterface: 'SessionActivityChangedAction' },
   { type: 'session/changesetsChanged', caseName: 'SessionChangesetsChanged', tsInterface: 'SessionChangesetsChangedAction' },
   { type: 'session/serverToolsChanged', caseName: 'SessionServerToolsChanged', tsInterface: 'SessionServerToolsChangedAction' },
+  { type: 'session/canvasesChanged', caseName: 'SessionCanvasesChanged', tsInterface: 'SessionCanvasesChangedAction' },
+  { type: 'session/openCanvasesChanged', caseName: 'SessionOpenCanvasesChanged', tsInterface: 'SessionOpenCanvasesChangedAction' },
   { type: 'session/activeClientSet', caseName: 'SessionActiveClientSet', tsInterface: 'SessionActiveClientSetAction' },
   { type: 'session/activeClientRemoved', caseName: 'SessionActiveClientRemoved', tsInterface: 'SessionActiveClientRemovedAction' },
   { type: 'session/workingDirectorySet', caseName: 'SessionWorkingDirectorySet', tsInterface: 'SessionWorkingDirectorySetAction' },
@@ -1596,6 +1635,7 @@ const ACTION_VARIANTS: { type: string; caseName: string; tsInterface: string }[]
   { type: 'terminal/commandExecuted', caseName: 'TerminalCommandExecuted', tsInterface: 'TerminalCommandExecutedAction' },
   { type: 'terminal/commandFinished', caseName: 'TerminalCommandFinished', tsInterface: 'TerminalCommandFinishedAction' },
   { type: 'resourceWatch/changed', caseName: 'ResourceWatchChanged', tsInterface: 'ResourceWatchChangedAction' },
+<<<<<<< HEAD
   { type: 'automation/createRequested', caseName: 'AutomationCreateRequested', tsInterface: 'AutomationCreateRequestedAction' },
   { type: 'automation/updateRequested', caseName: 'AutomationUpdateRequested', tsInterface: 'AutomationUpdateRequestedAction' },
   { type: 'automation/set', caseName: 'AutomationSet', tsInterface: 'AutomationSetAction' },
@@ -1605,6 +1645,10 @@ const ACTION_VARIANTS: { type: string; caseName: string; tsInterface: string }[]
   { type: 'automationRun/sessionRemoved', caseName: 'AutomationRunSessionRemoved', tsInterface: 'AutomationRunSessionRemovedAction' },
   { type: 'automationRun/primarySessionChanged', caseName: 'AutomationRunPrimarySessionChanged', tsInterface: 'AutomationRunPrimarySessionChangedAction' },
   { type: 'automationRun/cancelRequested', caseName: 'AutomationRunCancelRequested', tsInterface: 'AutomationRunCancelRequestedAction' },
+=======
+  { type: 'canvas/updated', caseName: 'CanvasUpdated', tsInterface: 'CanvasUpdatedAction' },
+  { type: 'canvas/closeRequested', caseName: 'CanvasCloseRequested', tsInterface: 'CanvasCloseRequestedAction' },
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 ];
 
 /** Merged data class for the approved/denied tool call confirmed action. */
@@ -1798,9 +1842,15 @@ const COMMAND_STRUCTS = [
   'CompletionsParams', 'CompletionItem', 'CompletionsResult',
   'InvokeChangesetOperationParams', 'InvokeChangesetOperationResult',
   'ChangesetOperationFollowUp',
+<<<<<<< HEAD
   'ListAutomationTriggerDefinitionsParams', 'ListAutomationTriggerDefinitionsResult',
   'RunAutomationParams', 'RunAutomationResult',
   'FetchAutomationRunsParams', 'FetchAutomationRunsResult',
+=======
+  'CanvasOpenParams', 'CanvasOpenResult',
+  'CanvasInvokeOperationParams', 'CanvasInvokeOperationResult',
+  'CanvasCloseParams',
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 ];
 
 const RECONNECT_RESULT_UNION: UnionConfig = {
@@ -2149,12 +2199,16 @@ function generateErrorsFile(project: Project): string {
   lines.push('    const val PERMISSION_DENIED: Int = -32009');
   lines.push('    /** The target resource already exists and the operation does not allow overwriting */');
   lines.push('    const val ALREADY_EXISTS: Int = -32010');
+  lines.push('    /** An optimistic-concurrency precondition failed: a request precondition token no longer matches the resource state */');
+  lines.push('    const val CONFLICT: Int = -32011');
+  lines.push('    /** A canvas provider request (canvasOpen, canvasInvokeOperation, or canvasClose) failed; `data` carries a provider-defined `{ code, message }` */');
+  lines.push('    const val CANVAS_PROVIDER_ERROR: Int = -32012');
   lines.push('}');
   lines.push('');
 
   lines.push('// ─── Error Detail Payloads ──────────────────────────────────────────────────');
   lines.push('');
-  for (const ifaceName of ['AuthRequiredErrorData', 'PermissionDeniedErrorData', 'UnsupportedProtocolVersionErrorData']) {
+  for (const ifaceName of ['AuthRequiredErrorData', 'PermissionDeniedErrorData', 'UnsupportedProtocolVersionErrorData', 'CanvasProviderErrorData']) {
     try {
       lines.push(generateDataClassFromInterface(project, ifaceName));
       lines.push('');
@@ -2410,13 +2464,18 @@ function checkExhaustiveness(project: Project): void {
     'ToolCallRiskAssessment',       // TOOL_CALL_RISK_ASSESSMENT_UNION discriminated union
     'TerminalLifecycleState',       // TERMINAL_LIFECYCLE_STATE_UNION discriminated union
     'SessionInputRequest',          // SESSION_INPUT_REQUEST_UNION discriminated union
+<<<<<<< HEAD
     'BackgroundWork',               // BACKGROUND_WORK_UNION discriminated union
+=======
+    'CanvasProviderSource',         // CANVAS_PROVIDER_SOURCE_UNION discriminated union
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
     'ToolCallConfirmationState',    // TOOL_CALL_CONFIRMATION_STATE_UNION discriminated union
     'ChildCustomizationType',       // TS subset alias of CustomizationType; consumers reuse CustomizationType
     'CustomizationLoadState',       // CUSTOMIZATION_LOAD_STATE_UNION discriminated union
     'AuthRequiredErrorData',        // emitted by generateErrorsFile()
     'PermissionDeniedErrorData',    // emitted by generateErrorsFile()
     'UnsupportedProtocolVersionErrorData', // emitted by generateErrorsFile()
+    'CanvasProviderErrorData',      // emitted by generateErrorsFile()
     'AhpError',                     // typed via JsonRpcError; not a Kotlin data class
     'AhpErrorDetailsMap',           // type-level mapping; not a Kotlin type
     'AhpErrorCode',                 // type-level alias over AhpErrorCodes const enum

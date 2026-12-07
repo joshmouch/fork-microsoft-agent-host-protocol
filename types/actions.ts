@@ -16,5 +16,9 @@ export * from './channels-terminal/actions.js';
 export * from './channels-changeset/actions.js';
 export * from './channels-annotations/actions.js';
 export * from './channels-resource-watch/actions.js';
+<<<<<<< HEAD
 export * from './channels-automation/actions.js';
 export * from './channels-automation-run/actions.js';
+=======
+export * from './channels-canvas/actions.js';
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d

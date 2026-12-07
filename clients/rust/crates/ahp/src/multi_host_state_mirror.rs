@@ -39,15 +39,25 @@ use std::collections::HashMap;
 use ahp_types::actions::ActionEnvelope;
 use ahp_types::common::ROOT_RESOURCE_URI;
 use ahp_types::state::{
+<<<<<<< HEAD
     AnnotationsState, AutomationEntry, AutomationRunState, AutomationState, CanvasState,
     ChangesetState, ChatState, ResourceWatchState, RootState, SessionState, SnapshotState,
     TerminalState,
+=======
+    AnnotationsState, CanvasState, ChangesetState, ChatState, ResourceWatchState, RootState,
+    SessionState, SnapshotState, TerminalState,
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 };
 
 use crate::hosts::{HostId, HostSubscriptionEvent};
 use crate::reducers::{
+<<<<<<< HEAD
     apply_action_to_automation, apply_action_to_automation_run, apply_action_to_canvas,
     apply_action_to_chat, apply_action_to_root, apply_action_to_session, apply_action_to_terminal,
+=======
+    apply_action_to_canvas, apply_action_to_chat, apply_action_to_root, apply_action_to_session,
+    apply_action_to_terminal,
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 };
 use crate::SubscriptionEvent;
 
@@ -99,9 +109,13 @@ pub struct MultiHostStateMirror {
     changesets: HashMap<HostedResourceKey, ChangesetState>,
     annotations: HashMap<HostedResourceKey, AnnotationsState>,
     resource_watches: HashMap<HostedResourceKey, ResourceWatchState>,
+<<<<<<< HEAD
     automation_catalogs: HashMap<HostId, AutomationState>,
     automations: HashMap<HostedResourceKey, AutomationEntry>,
     automation_runs: HashMap<HostedResourceKey, AutomationRunState>,
+=======
+    canvases: HashMap<HostedResourceKey, CanvasState>,
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 }
 
 impl MultiHostStateMirror {
@@ -150,6 +164,7 @@ impl MultiHostStateMirror {
         &self.resource_watches
     }
 
+<<<<<<< HEAD
     /// Borrow automation catalogue states keyed by host.
     pub fn automation_catalogs(&self) -> &HashMap<HostId, AutomationState> {
         &self.automation_catalogs
@@ -163,6 +178,11 @@ impl MultiHostStateMirror {
     /// Borrow automation-run states keyed by `(host_id, uri)`.
     pub fn automation_runs(&self) -> &HashMap<HostedResourceKey, AutomationRunState> {
         &self.automation_runs
+=======
+    /// Borrow the canvas states map keyed by `(host_id, uri)`.
+    pub fn canvases(&self) -> &HashMap<HostedResourceKey, CanvasState> {
+        &self.canvases
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
     }
 
     /// Convenience: apply a [`HostSubscriptionEvent`] produced by
@@ -222,8 +242,13 @@ impl MultiHostStateMirror {
             apply_action_to_terminal(terminal, &envelope.action);
             return;
         }
+<<<<<<< HEAD
         if let Some(run) = self.automation_runs.get_mut(&key) {
             apply_action_to_automation_run(run, &envelope.action);
+=======
+        if let Some(canvas) = self.canvases.get_mut(&key) {
+            apply_action_to_canvas(canvas, &envelope.action);
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
         }
         // Changesets are seeded by `apply_snapshot` only — there's no
         // changeset reducer in the SDK today (matching the Swift
@@ -259,6 +284,9 @@ impl MultiHostStateMirror {
             SnapshotState::ResourceWatch(state) => {
                 self.resource_watches.insert(key, state.as_ref().clone());
             }
+            SnapshotState::Canvas(state) => {
+                self.canvases.insert(key, state.as_ref().clone());
+            }
             SnapshotState::Annotations(state) => {
                 self.annotations.insert(key, state.as_ref().clone());
             }
@@ -274,8 +302,12 @@ impl MultiHostStateMirror {
     }
 
     /// Drop every slot keyed under `host` — root state, sessions,
+<<<<<<< HEAD
     /// terminals, changesets, resource watches, annotations, automations,
     /// and automation runs.
+=======
+    /// terminals, changesets, resource watches, canvases, and annotations.
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
     pub fn reset_host(&mut self, host: &HostId) {
         self.root_states.remove(host);
         self.sessions.retain(|key, _| &key.host_id != host);
@@ -285,9 +317,13 @@ impl MultiHostStateMirror {
         self.changesets.retain(|key, _| &key.host_id != host);
         self.annotations.retain(|key, _| &key.host_id != host);
         self.resource_watches.retain(|key, _| &key.host_id != host);
+<<<<<<< HEAD
         self.automation_catalogs.remove(host);
         self.automations.retain(|key, _| &key.host_id != host);
         self.automation_runs.retain(|key, _| &key.host_id != host);
+=======
+        self.canvases.retain(|key, _| &key.host_id != host);
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
     }
 
     /// Drop every host's state.
@@ -300,6 +336,7 @@ impl MultiHostStateMirror {
         self.changesets.clear();
         self.annotations.clear();
         self.resource_watches.clear();
+<<<<<<< HEAD
         self.automation_catalogs.clear();
         self.automations.clear();
         self.automation_runs.clear();
@@ -313,5 +350,8 @@ impl MultiHostStateMirror {
                 automation,
             );
         }
+=======
+        self.canvases.clear();
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
     }
 }

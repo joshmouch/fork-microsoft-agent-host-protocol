@@ -200,6 +200,7 @@ final class FixtureDrivenReducerTests: XCTestCase {
             try compareFixture(file: file, fixture: fixture, stateType: AnnotationsState.self) { state in
                 actions.reduce(state) { annotationsReducer(state: $0, action: $1) }
             }
+<<<<<<< HEAD
         case "automation":
             try compareFixture(file: file, fixture: fixture, stateType: AutomationState.self) { state in
                 actions.reduce(state) { automationReducer(state: $0, action: $1) }
@@ -207,6 +208,11 @@ final class FixtureDrivenReducerTests: XCTestCase {
         case "automationRun":
             try compareFixture(file: file, fixture: fixture, stateType: AutomationRunState.self) { state in
                 actions.reduce(state) { automationRunReducer(state: $0, action: $1) }
+=======
+        case "canvas":
+            try compareFixture(file: file, fixture: fixture, stateType: CanvasState.self) { state in
+                actions.reduce(state) { canvasReducer(state: $0, action: $1) }
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
             }
         default:
             throw FixtureError.unsupportedReducer(fixture.reducer)

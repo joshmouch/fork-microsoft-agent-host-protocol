@@ -26,13 +26,21 @@ import {
   changesetReducer,
   annotationsReducer,
   resourceWatchReducer,
+<<<<<<< HEAD
   automationReducer,
   automationRunReducer,
+=======
+  canvasReducer,
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
   isClientDispatchable,
 } from './reducers.js';
 import { IS_CLIENT_DISPATCHABLE } from './action-origin.generated.js';
 import { ActionType } from './actions.js';
+<<<<<<< HEAD
 import type { RootState, SessionState, ChatState, CanvasState, TerminalState, ChangesetState, AnnotationsState, ResourceWatchState, AutomationState, AutomationRunState } from './state.js';
+=======
+import type { RootState, SessionState, ChatState, TerminalState, ChangesetState, AnnotationsState, ResourceWatchState, CanvasState } from './state.js';
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 import {
   SessionStatus,
   SessionLifecycle,
@@ -59,8 +67,12 @@ function readChannelSources(baseName: string): string {
     'channels-changeset',
     'channels-annotations',
     'channels-resource-watch',
+<<<<<<< HEAD
     'channels-automation',
     'channels-automation-run',
+=======
+    'channels-canvas',
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
   ];
   return dirs
     .map(dir => {
@@ -132,10 +144,15 @@ describe('reducer fixtures', () => {
           state = annotationsReducer(state as AnnotationsState, action as any);
         } else if (fixture.reducer === 'resourceWatch') {
           state = resourceWatchReducer(state as ResourceWatchState, action as any);
+<<<<<<< HEAD
         } else if (fixture.reducer === 'automation') {
           state = automationReducer(state as AutomationState, action as any);
         } else if (fixture.reducer === 'automationRun') {
           state = automationRunReducer(state as AutomationRunState, action as any);
+=======
+        } else if (fixture.reducer === 'canvas') {
+          state = canvasReducer(state as CanvasState, action as any);
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
         } else {
           state = sessionReducer(state as SessionState, action as any);
         }
@@ -214,6 +231,11 @@ describe('isClientDispatchable', () => {
   it('returns false for server-only actions', () => {
     const action = { type: ActionType.SessionReady, session: 'x' } as const;
     assert.equal(isClientDispatchable(action), false);
+  });
+
+  it('accepts and narrows client-dispatchable canvas actions', () => {
+    const action = { type: ActionType.CanvasCloseRequested } as const;
+    assert.equal(isClientDispatchable(action), true);
   });
 });
 

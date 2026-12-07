@@ -46,6 +46,8 @@ import type {
   SessionChangesetsChangedAction,
   SessionConfigChangedAction,
   SessionMetaChangedAction,
+  SessionCanvasesChangedAction,
+  SessionOpenCanvasesChangedAction,
 } from '../channels-session/actions.js';
 
 import type {
@@ -141,6 +143,11 @@ import type {
   AutomationRunPrimarySessionChangedAction,
   AutomationRunCancelRequestedAction,
 } from '../channels-automation-run/actions.js';
+
+import type {
+  CanvasUpdatedAction,
+  CanvasCloseRequestedAction,
+} from '../channels-canvas/actions.js';
 
 // ─── Action Type Enum ────────────────────────────────────────────────────────
 
@@ -248,6 +255,7 @@ export const enum ActionType {
   TerminalCommandExecuted = 'terminal/commandExecuted',
   TerminalCommandFinished = 'terminal/commandFinished',
   ResourceWatchChanged = 'resourceWatch/changed',
+<<<<<<< HEAD
   AutomationCreateRequested = 'automation/createRequested',
   AutomationUpdateRequested = 'automation/updateRequested',
   AutomationSet = 'automation/set',
@@ -257,6 +265,12 @@ export const enum ActionType {
   AutomationRunSessionRemoved = 'automationRun/sessionRemoved',
   AutomationRunPrimarySessionChanged = 'automationRun/primarySessionChanged',
   AutomationRunCancelRequested = 'automationRun/cancelRequested',
+=======
+  SessionCanvasesChanged = 'session/canvasesChanged',
+  SessionOpenCanvasesChanged = 'session/openCanvasesChanged',
+  CanvasUpdated = 'canvas/updated',
+  CanvasCloseRequested = 'canvas/closeRequested',
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 }
 
 // ─── Action Envelope ─────────────────────────────────────────────────────────
@@ -390,6 +404,7 @@ export type StateAction =
   | TerminalCommandExecutedAction
   | TerminalCommandFinishedAction
   | ResourceWatchChangedAction
+<<<<<<< HEAD
   | AutomationCreateRequestedAction
   | AutomationUpdateRequestedAction
   | AutomationSetAction
@@ -399,3 +414,9 @@ export type StateAction =
   | AutomationRunSessionRemovedAction
   | AutomationRunPrimarySessionChangedAction
   | AutomationRunCancelRequestedAction;
+=======
+  | SessionCanvasesChangedAction
+  | SessionOpenCanvasesChangedAction
+  | CanvasUpdatedAction
+  | CanvasCloseRequestedAction;
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d

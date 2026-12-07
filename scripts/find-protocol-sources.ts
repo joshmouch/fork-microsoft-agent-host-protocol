@@ -25,8 +25,12 @@ export const PROTOCOL_SOURCE_DIRS: readonly string[] = [
   'channels-annotations',
   'channels-otlp',
   'channels-resource-watch',
+<<<<<<< HEAD
   'channels-automation',
   'channels-automation-run',
+=======
+  'channels-canvas',
+>>>>>>> 8251dd333c9758e5cbe9e26d2972f9d2d722477d
 ];
 
 /**
